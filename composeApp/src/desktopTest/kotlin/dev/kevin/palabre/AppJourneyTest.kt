@@ -242,14 +242,17 @@ class AppJourneyTest {
             // L'ami rejoint depuis « son » téléphone, puis joue le premier coup légal à chaque tour.
             runBlocking { online.join(InMemoryOnlineRepository.CODE, "Awa") }
             waitGone("code-salon")
+            // Quelques tours de vraie partie, puis l'ami abandonne : la partie complète en ligne est jouée dans
+            // les tests du présentateur, ici on vérifie que l'écran suit le salon du premier coup au bilan.
             var turns = 0
             val deadline = System.nanoTime() + ONLINE_GAME_BUDGET_NS
-            while (!exists("resultat") && turns < MAX_GESTURES) {
+            while (turns < ONLINE_TURNS && !exists("resultat")) {
                 assertFalse(exists("salon-casse"), "le salon ne doit pas se casser en cours de partie")
-                assertTrue(System.nanoTime() < deadline, "partie en ligne bloquée après $turns coups")
+                assertTrue(System.nanoTime() < deadline, "partie en ligne bloquée après $turns coups : ${online.only()}")
                 if (playPit() || friendPlays()) turns++ else waitForIdle()
                 Thread.sleep(2)
             }
+            runBlocking { online.resign(InMemoryOnlineRepository.CODE, GUEST_SEAT) }
             waitTag("resultat")
             assertEquals(1, progress().tally(GameId.AWALE, MatchMode.ONLINE).total)
             assertNull(progress().current[GameId.AWALE], "une partie en ligne ne se garde pas en local")
@@ -335,7 +338,8 @@ class AppJourneyTest {
     private companion object {
         const val TIMEOUT = 20_000L
         const val MAX_GESTURES = 2500
-        const val ONLINE_GAME_BUDGET_NS = 40_000_000_000L
+        const val ONLINE_GAME_BUDGET_NS = 30_000_000_000L
+        const val ONLINE_TURNS = 12
         const val PITS = 12
         const val CELLS = 64
         const val GUEST_SEAT = 1
