@@ -38,6 +38,7 @@ import kotlinx.coroutines.runBlocking
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
+import javax.swing.SwingUtilities
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -96,6 +97,12 @@ class AppJourneyTest {
     private fun ComposeUiTest.tap(tag: String) {
         waitTag(tag)
         onNodeWithTag(tag).performClick()
+        settle()
+    }
+
+    /** Attend que le fil principal ait traité le geste (les ViewModels y travaillent), puis que l'écran soit à jour. */
+    private fun ComposeUiTest.settle() {
+        if (!SwingUtilities.isEventDispatchThread()) SwingUtilities.invokeAndWait { }
         waitForIdle()
     }
 
@@ -111,7 +118,7 @@ class AppJourneyTest {
     private fun ComposeUiTest.playPit(): Boolean {
         val pit = playablePit() ?: return false
         onNodeWithTag("case-$pit").performSemanticsAction(SemanticsActions.OnClick)
-        waitForIdle()
+        settle()
         return true
     }
 
@@ -123,7 +130,7 @@ class AppJourneyTest {
                 .mapNotNull { it.config.getOrNull(SemanticsProperties.TestTag) }
         val tag = tags.firstOrNull { it.startsWith("cible-") } ?: tags.firstOrNull { it.startsWith("piece-") } ?: return false
         onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
-        waitForIdle()
+        settle()
         return true
     }
 
@@ -236,7 +243,10 @@ class AppJourneyTest {
             runBlocking { online.join(InMemoryOnlineRepository.CODE, "Awa") }
             waitGone("code-salon")
             var turns = 0
+            val deadline = System.nanoTime() + ONLINE_GAME_BUDGET_NS
             while (!exists("resultat") && turns < MAX_GESTURES) {
+                assertFalse(exists("salon-casse"), "le salon ne doit pas se casser en cours de partie")
+                assertTrue(System.nanoTime() < deadline, "partie en ligne bloquée après $turns coups")
                 if (playPit() || friendPlays()) turns++ else waitForIdle()
                 Thread.sleep(2)
             }
@@ -325,6 +335,7 @@ class AppJourneyTest {
     private companion object {
         const val TIMEOUT = 20_000L
         const val MAX_GESTURES = 2500
+        const val ONLINE_GAME_BUDGET_NS = 40_000_000_000L
         const val PITS = 12
         const val CELLS = 64
         const val GUEST_SEAT = 1
