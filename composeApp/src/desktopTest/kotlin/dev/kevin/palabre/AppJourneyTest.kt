@@ -10,6 +10,7 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -99,7 +100,10 @@ class AppJourneyTest {
     }
 
     private fun ComposeUiTest.clickable(tag: String): Boolean =
-        onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().any { it.config.getOrNull(SemanticsActions.OnClick) != null }
+        onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().any {
+            // Une case désactivée garde son action dans l'arbre sémantique : seule l'absence de « désactivé » dit qu'elle est jouable.
+            it.config.getOrNull(SemanticsActions.OnClick) != null && it.config.getOrNull(SemanticsProperties.Disabled) == null
+        }
 
     private fun ComposeUiTest.playablePit(): Int? = (0 until PITS).firstOrNull { clickable("case-$it") }
 
@@ -113,7 +117,10 @@ class AppJourneyTest {
 
     /** Un geste de dames : la case d'arrivée si une pièce est en main, sinon une pièce jouable. */
     private fun ComposeUiTest.playDamesStep(): Boolean {
-        val tags = onAllNodes(hasClickAction()).fetchSemanticsNodes().mapNotNull { it.config.getOrNull(SemanticsProperties.TestTag) }
+        val tags =
+            onAllNodes(hasClickAction() and isEnabled())
+                .fetchSemanticsNodes()
+                .mapNotNull { it.config.getOrNull(SemanticsProperties.TestTag) }
         val tag = tags.firstOrNull { it.startsWith("cible-") } ?: tags.firstOrNull { it.startsWith("piece-") } ?: return false
         onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
@@ -151,7 +158,8 @@ class AppJourneyTest {
             waitTag("ecran-regles")
             tap("retour")
             waitTag("ecran-partie")
-            tap("menu")
+            // Au retour des règles, le joueur retrouve la pause là où il l'avait laissée.
+            waitTag("pause")
             tap("quitter")
             waitTag("ecran-accueil")
             val saved = assertNotNull(progress().current[GameId.AWALE], "la partie quittée est gardée")
@@ -307,7 +315,7 @@ class AppJourneyTest {
     /** Tout ce qui se touche fait au moins 44 dp de côté (densité 1 : un pixel vaut un dp). */
     private fun ComposeUiTest.assertTouchTargets(screen: String) {
         val small =
-            onAllNodes(hasClickAction())
+            onAllNodes(hasClickAction() and isEnabled())
                 .fetchSemanticsNodes()
                 .filter { it.size.width < MIN_TARGET || it.size.height < MIN_TARGET }
                 .map { "${it.config} ${it.size}" }
