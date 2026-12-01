@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Sur l'émulateur : 1) la version publiée (release, R8) démarre et reste en vie ;
-# 2) parcours instrumenté complet (debug, mode rapide). Captures dans natif/captures/.
+# 2) parcours instrumenté complet (debug, mode rapide). Captures dans captures/.
 set -euo pipefail
-PKG=dev.kevin.kevawale.natif
+PKG=dev.kevin.palabre
 OUT=captures
 mkdir -p "$OUT"
 adb logcat -c || true
 
 echo "== Version publiée (release)"
-adb install -r apk/kevawale-natif.apk
-adb shell am start -W -n "$PKG/dev.kevin.kevawale.android.MainActivity"
+adb install -r apk/palabre.apk
+adb shell am start -W -n "$PKG/dev.kevin.palabre.android.MainActivity" | tee "$OUT/demarrage.txt"
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then echo "Démarrage à froid (émulateur) : $(grep TotalTime "$OUT/demarrage.txt" | tr -dc 0-9) ms" >> "$GITHUB_STEP_SUMMARY"; fi
 sleep 12
 adb exec-out screencap -p > "$OUT/release-titre.png"
 if ! adb shell pidof "$PKG" >/dev/null; then
@@ -22,8 +23,8 @@ fi
 adb uninstall "$PKG"
 
 echo "== Parcours instrumenté (debug)"
-adb install -r apk/kevawale-natif-debug.apk
-adb install -r apk/kevawale-natif-tests.apk
+adb install -r apk/palabre-debug.apk
+adb install -r apk/palabre-tests.apk
 set +e
 adb shell am instrument -w -r "$PKG.test/androidx.test.runner.AndroidJUnitRunner" | tee "$OUT/instrumentation.txt"
 set -e
@@ -32,4 +33,4 @@ adb logcat -d > "$OUT/logcat.txt" || true
 if grep -q "FAILURES!!!\|INSTRUMENTATION_FAILED\|Process crashed" "$OUT/instrumentation.txt" || ! grep -q "^OK (" "$OUT/instrumentation.txt"; then
   echo "::error::Le parcours instrumenté a échoué"; exit 1
 fi
-echo "Parcours Android natif réussi."
+echo "Parcours Android réussi."

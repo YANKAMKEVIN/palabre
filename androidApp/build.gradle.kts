@@ -4,23 +4,22 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
-// Même version que le jeu web (package.json) ; versionCode : 1.2.3 -> 10203.
-val webVersion: String =
-    Regex("\"version\"\\s*:\\s*\"([0-9.]+)\"").find(rootDir.resolve("../package.json").readText())?.groupValues?.get(1) ?: "0.0.0"
-val semver = webVersion.split('.').map { it.toInt() }
+// Version unique de l'appli (gradle.properties) ; versionCode : 1.2.3 -> 10203.
+val appVersion: String = providers.gradleProperty("palabre.version").get()
+val semver = appVersion.split('.').map { it.toInt() }
 
 // Signature : la clé de Kevin arrive par variables d'environnement (secrets de la CI), jamais versionnée.
 val keystore: String? = System.getenv("KEV_KEYSTORE")?.takeIf { file(it).exists() }
 
 android {
-    namespace = "dev.kevin.kevawale.android"
+    namespace = "dev.kevin.palabre.android"
     compileSdk =
         libs.versions.android.compileSdk
             .get()
             .toInt()
 
     defaultConfig {
-        applicationId = "dev.kevin.kevawale.natif"
+        applicationId = "dev.kevin.palabre"
         minSdk =
             libs.versions.android.minSdk
                 .get()
@@ -30,7 +29,7 @@ android {
                 .get()
                 .toInt()
         versionCode = semver[0] * 10000 + semver[1] * 100 + semver[2]
-        versionName = webVersion
+        versionName = appVersion
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

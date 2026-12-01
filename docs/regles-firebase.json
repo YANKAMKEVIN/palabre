@@ -1,0 +1,37 @@
+{
+  "palabre": {
+    "salons": {
+      "$code": {
+        ".read": true,
+        ".write": "!data.exists()",
+        ".validate": "$code.matches(/^[A-HJ-NP-Z2-9]{6}$/) && newData.hasChildren(['jeu', 'hote', 'premier'])",
+        "jeu": {
+          ".validate": "newData.isString() && (newData.val() == 'awale' || newData.val() == 'dames')"
+        },
+        "hote": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 16"
+        },
+        "premier": {
+          ".validate": "newData.isNumber() && (newData.val() == 0 || newData.val() == 1)"
+        },
+        "invite": {
+          ".write": "!data.exists() && data.parent().child('hote').exists()",
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 16"
+        },
+        "coups": {
+          "$n": {
+            ".write": "!data.exists() && data.parent().parent().child('invite').exists()",
+            ".validate": "$n.matches(/^[0-9]{1,4}$/) && newData.isString() && newData.val().length <= 64"
+          }
+        },
+        "abandon": {
+          ".write": "!data.exists() && data.parent().child('hote').exists()",
+          ".validate": "newData.isNumber() && (newData.val() == 0 || newData.val() == 1)"
+        },
+        "$autre": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
