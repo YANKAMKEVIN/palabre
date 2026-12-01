@@ -144,7 +144,7 @@ class AppJourneyTest {
     }
 
     @Test
-    fun `premiere partie d'awale - guidee, mise en pause, reprise et jouee jusqu'au bilan`() =
+    fun `premiere partie d'awale - guidee - mise en pause - reprise et jouee jusqu'au bilan`() =
         journey {
             // Un toucher sépare l'accueil du plateau.
             tap("jouer")
@@ -227,7 +227,7 @@ class AppJourneyTest {
         }
 
     @Test
-    fun `en ligne - ouvrir un salon, attendre l'ami, jouer la partie`() =
+    fun `en ligne - ouvrir un salon - attendre l'ami - jouer la partie`() =
         journey {
             tap("en-ligne")
             waitTag("ecran-salon")

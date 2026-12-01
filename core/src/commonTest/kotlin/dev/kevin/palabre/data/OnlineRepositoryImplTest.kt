@@ -38,7 +38,7 @@ class OnlineRepositoryImplTest {
     private fun OnlineResult<*>.error(): OnlineError = assertIs<OnlineResult.Failure>(this).error
 
     @Test
-    fun `deux telephones - creer, rejoindre, jouer chacun son tour, abandonner`() =
+    fun `deux telephones - creer - rejoindre - jouer chacun son tour - abandonner`() =
         runTest {
             val created = CreateRoomUseCase(repo, Random(1))(GameId.DAMES, "Kevin").ok()
             assertEquals(RoomCodes.LENGTH, created.code.length)
@@ -78,7 +78,7 @@ class OnlineRepositoryImplTest {
         }
 
     @Test
-    fun `code inconnu, code mal forme, reseau coupe`() =
+    fun `code inconnu - code mal forme - reseau coupe`() =
         runTest {
             assertEquals(OnlineError.NOT_FOUND, repo.fetch("ABCDEF").error())
             assertEquals(OnlineError.NOT_FOUND, JoinRoomUseCase(repo)("abc", "Awa").error())
@@ -92,7 +92,7 @@ class OnlineRepositoryImplTest {
         }
 
     @Test
-    fun `un code deja pris est retire, et l'on renonce apres quelques essais`() =
+    fun `un code deja pris est retire - et l'on renonce apres quelques essais`() =
         runTest {
             val first = RoomCodes.generate(Random(7))
             remote.taken += first
@@ -106,7 +106,7 @@ class OnlineRepositoryImplTest {
         }
 
     @Test
-    fun `sans serveur, tout repond que le jeu en ligne n'est pas ouvert`() =
+    fun `sans serveur - tout repond que le jeu en ligne n'est pas ouvert`() =
         runTest {
             val local = OnlineRepositoryImpl(null)
             assertFalse(IsOnlineAvailableUseCase(local)())
@@ -119,7 +119,7 @@ class OnlineRepositoryImplTest {
         }
 
     @Test
-    fun `suivi d'un salon - nouvelles versions seulement, la panne garde le dernier salon connu`() =
+    fun `suivi d'un salon - nouvelles versions seulement - la panne garde le dernier salon connu`() =
         runTest {
             val room = repo.create(GameId.AWALE, "Kevin", 0).ok()
             WatchRoomUseCase(repo)(room.code, intervalMs = 10).test {

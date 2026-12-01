@@ -75,7 +75,7 @@ class MatchPresenterTest {
     }
 
     @Test
-    fun `premiere partie d'awale contre le telephone - guidee, jouee jusqu'au bout, bilan enregistre`() =
+    fun `premiere partie d'awale contre le telephone - guidee - jouee jusqu'au bout - bilan enregistre`() =
         presenterTest { scope ->
             val world = World()
             val p = awale(world, GameLaunch.Ai(GameId.AWALE, 1))
@@ -109,7 +109,7 @@ class MatchPresenterTest {
         }
 
     @Test
-    fun `chaque coup est sauvegarde, la partie se reprend la ou elle en etait, et s'annule`() =
+    fun `chaque coup est sauvegarde - la partie se reprend la ou elle en etait - et s'annule`() =
         presenterTest { scope ->
             val world = World(Progress(learned = setOf(GameId.AWALE)), seed = 4)
             val p = awale(world, GameLaunch.Ai(GameId.AWALE, 2))
@@ -160,7 +160,7 @@ class MatchPresenterTest {
         }
 
     @Test
-    fun `dames a deux - les deux cotes jouent, un toucher sans effet est signale`() =
+    fun `dames a deux - les deux cotes jouent - un toucher sans effet est signale`() =
         presenterTest { scope ->
             val world = World()
             val p = dames(world, GameLaunch.Duo(GameId.DAMES))
@@ -211,7 +211,7 @@ class MatchPresenterTest {
         }
 
     @Test
-    fun `pause, regles, recommencer, quitter en gardant la partie`() =
+    fun `pause - regles - recommencer - quitter en gardant la partie`() =
         presenterTest { scope ->
             val world = World(Progress(learned = setOf(GameId.AWALE)))
             world.navigator.open(Route.Game(GameLaunch.Ai(GameId.AWALE, 1)))
@@ -348,7 +348,7 @@ class MatchPresenterTest {
         }
 
     @Test
-    fun `en ligne - reseau coupe puis revenu, le coup finit par partir`() =
+    fun `en ligne - reseau coupe puis revenu - le coup finit par partir`() =
         presenterTest { scope ->
             val net = FakeOnlineRepository()
             val world = World(online = net)
@@ -386,7 +386,7 @@ class MatchPresenterTest {
         }
 
     @Test
-    fun `en ligne - un salon incoherent est signale, un coup refuse realigne sur le salon`() =
+    fun `en ligne - un salon incoherent est signale - un coup refuse realigne sur le salon`() =
         presenterTest { scope ->
             val net = FakeOnlineRepository()
             net.create(GameId.AWALE, "Kevin", starter = 0)

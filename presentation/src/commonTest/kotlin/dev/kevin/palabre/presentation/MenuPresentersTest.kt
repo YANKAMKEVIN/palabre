@@ -124,7 +124,7 @@ class MenuPresentersTest {
         }
 
     @Test
-    fun `accueil - une partie en cours se reprend, et n'est jamais ecrasee sans demander`() =
+    fun `accueil - une partie en cours se reprend - et n'est jamais ecrasee sans demander`() =
         presenterTest { scope ->
             val saved = MatchRecord(GameId.AWALE, MatchMode.AI, 3, 0, listOf("2"))
             val world = World(Progress(current = mapOf(GameId.AWALE to saved)))
@@ -185,7 +185,7 @@ class MenuPresentersTest {
         }
 
     @Test
-    fun `salon - rejoindre avec un code, le jeu est celui du salon`() =
+    fun `salon - rejoindre avec un code - le jeu est celui du salon`() =
         presenterTest { scope ->
             val world = World(Progress(playerName = "Awa"))
             world.online.create(GameId.DAMES, "Kevin", 0)
@@ -208,7 +208,7 @@ class MenuPresentersTest {
         }
 
     @Test
-    fun `salon - erreurs dites clairement, retour`() =
+    fun `salon - erreurs dites clairement - retour`() =
         presenterTest { scope ->
             val world = World(Progress(playerName = "Awa"))
             world.navigator.open(Route.Lobby(GameId.AWALE))
@@ -234,7 +234,7 @@ class MenuPresentersTest {
         }
 
     @Test
-    fun `reglages - volumes en pour cent, vibrations, remise a zero confirmee`() {
+    fun `reglages - volumes en pour cent - vibrations - remise a zero confirmee`() {
         val world = World(Progress(settings = GameSettings(music = 0.4, sfx = 0.8, haptics = true)))
         world.navigator.open(Route.Settings)
         val p =

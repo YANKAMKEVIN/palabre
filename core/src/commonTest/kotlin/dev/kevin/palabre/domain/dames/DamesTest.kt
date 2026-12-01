@@ -94,7 +94,7 @@ class DamesTest {
     }
 
     @Test
-    fun `deux pieces collees ne se prennent pas, et on ne saute pas ses propres pieces`() {
+    fun `deux pieces collees ne se prennent pas - et on ne saute pas ses propres pieces`() {
         val s = position(0, Triple(7, 0, KING_0), Triple(5, 2, MAN_1), Triple(4, 3, MAN_1))
         assertTrue(Dames.legalMoves(s).none { it.isCapture })
         val t = position(0, Triple(5, 2, MAN_0), Triple(4, 3, MAN_0), Triple(4, 1, MAN_1), Triple(3, 0, MAN_1))
@@ -112,7 +112,7 @@ class DamesTest {
     }
 
     @Test
-    fun `le pion devient dame en finissant sur la derniere rangee, pas en y passant`() {
+    fun `le pion devient dame en finissant sur la derniere rangee - pas en y passant`() {
         val s = position(0, Triple(1, 2, MAN_0))
         val move = Dames.legalMoves(s).first()
         assertTrue(Dames.crowns(s, move))

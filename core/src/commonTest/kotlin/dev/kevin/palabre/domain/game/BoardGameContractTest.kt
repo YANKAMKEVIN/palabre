@@ -69,7 +69,7 @@ class BoardGameContractTest {
     }
 
     @Test
-    fun `awale - score, fin et coups`() {
+    fun `awale - score - fin et coups`() {
         val s = AwaleGame.initial(1)
         assertEquals(1, AwaleGame.turn(s))
         assertEquals(listOf(6, 7, 8, 9, 10, 11), AwaleGame.moves(s))

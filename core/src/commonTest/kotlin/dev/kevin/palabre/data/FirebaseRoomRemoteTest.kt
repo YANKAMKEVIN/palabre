@@ -39,7 +39,7 @@ class FirebaseRoomRemoteTest {
     }
 
     @Test
-    fun `lecture - GET sur le chemin en json, rien a cette adresse vaut null`() =
+    fun `lecture - GET sur le chemin en json - rien a cette adresse vaut null`() =
         runTest {
             val found = remote(body = """{"jeu":"awale"}""").read("palabre/salons/ABCDEF")
             assertEquals("""{"jeu":"awale"}""", assertIs<RemoteReply.Found>(found).json.toString())
@@ -59,7 +59,7 @@ class FirebaseRoomRemoteTest {
         }
 
     @Test
-    fun `refus des regles, panne du serveur, reseau coupe, reponse illisible`() =
+    fun `refus des regles - panne du serveur - reseau coupe - reponse illisible`() =
         runTest {
             assertEquals(RemoteReply.Denied, remote(HttpStatusCode.Unauthorized, """{"error":"Permission denied"}""").read("x"))
             assertEquals(RemoteReply.Denied, remote(HttpStatusCode.Forbidden).write("x", JsonPrimitive(1)))

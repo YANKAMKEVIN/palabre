@@ -50,7 +50,7 @@ class ProgressFormatTest {
     }
 
     @Test
-    fun `une sauvegarde abimee perd le champ fautif, jamais le reste`() {
+    fun `une sauvegarde abimee perd le champ fautif - jamais le reste`() {
         val p =
             sanitize(
                 """{"version":1,"playerName":42,"stats":{"awale.ia.2":{"wins":"x","losses":2.4,"draws":-5},
@@ -73,7 +73,7 @@ class ProgressFormatTest {
     }
 
     @Test
-    fun `parties en cours refusees - en ligne, trop longues, mal formees, deja finies`() {
+    fun `parties en cours refusees - en ligne - trop longues - mal formees - deja finies`() {
         fun current(body: String) = sanitize("""{"version":1,"current":{"awale":$body}}""").current[GameId.AWALE]
         assertNull(current("""{"mode":"ligne","moves":[]}"""))
         assertNull(current("""{"mode":"ia"}"""))
@@ -86,7 +86,7 @@ class ProgressFormatTest {
     }
 
     @Test
-    fun `depot - ecrit, relit, compte les ecritures, repart de la copie de secours`() {
+    fun `depot - ecrit - relit - compte les ecritures - repart de la copie de secours`() {
         val store = MemoryStore()
         val repo = ProgressRepositoryImpl(store)
         assertEquals(SaveSource.FRESH, repo.source)
@@ -107,7 +107,7 @@ class ProgressFormatTest {
     }
 
     @Test
-    fun `une sauvegarde d'une version future est ignoree, une ecriture refusee est signalee`() {
+    fun `une sauvegarde d'une version future est ignoree - une ecriture refusee est signalee`() {
         val store = MemoryStore()
         store.write(SAVE_KEY, VersionedSave.envelope("""{"version":99,"playerName":"Futur"}"""))
         assertEquals(SaveSource.FRESH, ProgressRepositoryImpl(store).source)
