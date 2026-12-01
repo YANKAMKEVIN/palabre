@@ -24,6 +24,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":core"))
+            api(project(":presentation"))
             api(project(":kit:ui"))
             implementation(compose.runtime)
             implementation(compose.foundation)
@@ -63,7 +64,7 @@ kotlin {
 }
 
 android {
-    namespace = "dev.kevin.kevawale.app"
+    namespace = "dev.kevin.palabre.app"
     compileSdk =
         libs.versions.android.compileSdk
             .get()
@@ -82,12 +83,12 @@ android {
 
 compose.resources {
     publicResClass = true
-    packageOfResClass = "dev.kevin.kevawale.resources"
+    packageOfResClass = "dev.kevin.palabre.resources"
     generateResClass = always
 }
 
 compose.desktop {
     application {
-        mainClass = "dev.kevin.kevawale.MainKt"
+        mainClass = "dev.kevin.palabre.MainKt"
     }
 }

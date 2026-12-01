@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Palabre</string>
+    <string name="tagline">Les jeux de chez nous, entre nous</string>
+    <string name="back">Retour</string>
+
+    <!-- Jeux -->
+    <string name="game_awale">Awalé</string>
+    <string name="game_dames">Dames</string>
+    <string name="game_awale_hint">Semer, compter, récolter</string>
+    <string name="game_dames_hint">Prendre, souffler, couronner</string>
+    <string name="game_in_progress">Partie en cours</string>
+    <string name="game_chosen">choisi</string>
+    <plurals name="game_wins">
+        <item quantity="one">%1$d victoire</item>
+        <item quantity="other">%1$d victoires</item>
+    </plurals>
+
+    <!-- Accueil -->
+    <string name="home_play">Jouer</string>
+    <string name="home_resume">Reprendre</string>
+    <string name="home_new_game">Nouvelle partie</string>
+    <string name="home_duo">À deux</string>
+    <string name="home_online">En ligne</string>
+    <string name="home_rules">Règles</string>
+    <string name="home_settings">Réglages</string>
+    <string name="home_opponent">Force du téléphone</string>
+    <plurals name="home_streak">
+        <item quantity="one">%1$d jour d’affilée</item>
+        <item quantity="other">%1$d jours d’affilée</item>
+    </plurals>
+    <string name="replace_title">Abandonner la partie en cours ?</string>
+    <string name="replace_message">Une partie de ce jeu attend d’être reprise. En lancer une nouvelle l’efface.</string>
+    <string name="replace_confirm">Effacer et recommencer</string>
+    <string name="replace_dismiss">Garder ma partie</string>
+
+    <!-- Niveaux -->
+    <string name="level_1">Facile</string>
+    <string name="level_2">Moyen</string>
+    <string name="level_3">Fort</string>
+    <string name="level_4">Maître</string>
+
+    <!-- Joueurs -->
+    <string name="player_you">Vous</string>
+    <string name="player_ai_level">Téléphone · %1$s</string>
+    <string name="player_first">Joueur 1</string>
+    <string name="player_second">Joueur 2</string>
+    <string name="player_friend">Votre ami</string>
+    <plurals name="score_seeds">
+        <item quantity="one">%1$d graine</item>
+        <item quantity="other">%1$d graines</item>
+    </plurals>
+    <plurals name="score_pieces">
+        <item quantity="one">%1$d prise</item>
+        <item quantity="other">%1$d prises</item>
+    </plurals>
+    <string name="player_turn_mark">joue</string>
+
+    <!-- Partie -->
+    <string name="action_menu">Pause</string>
+    <string name="action_undo">Annuler mon dernier coup</string>
+    <string name="action_hint">Demander un conseil</string>
+    <string name="status_your_turn">À vous de jouer</string>
+    <string name="status_turn_of">Au tour de %1$s</string>
+    <string name="status_thinking">Le téléphone réfléchit…</string>
+    <string name="status_waiting_guest">En attente de votre ami…</string>
+    <string name="status_ended">Partie terminée</string>
+    <string name="status_must_capture">Prise obligatoire</string>
+    <string name="status_offline">Connexion perdue, nouvel essai…</string>
+    <string name="tip_awale_0">Touchez une de vos cases entourées de safran : ses graines se sèment une à une vers la droite.</string>
+    <string name="tip_awale_1">Finissez dans une case adverse qui passe à 2 ou 3 graines : vous les récoltez.</string>
+    <string name="tip_awale_2">Le premier à 25 graines gagne. L’ampoule vous souffle un bon coup.</string>
+    <string name="tip_dames_0">Touchez un pion entouré, puis la case marquée d’un point pour l’y poser.</string>
+    <string name="tip_dames_1">Sautez par-dessus un pion adverse pour le prendre : la prise est obligatoire.</string>
+    <string name="tip_dames_2">Un pion qui atteint le fond devient une dame et file sur toute la diagonale.</string>
+    <string name="state_advised">conseillée</string>
+    <string name="board_dames">Damier</string>
+    <plurals name="pit_description">
+        <item quantity="one">Case %1$d, %2$d graine</item>
+        <item quantity="other">Case %1$d, %2$d graines</item>
+    </plurals>
+    <string name="dames_piece_at">Pièce en %1$s</string>
+    <string name="dames_target_at">Poser en %1$s</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_resume">Continuer</string>
+    <string name="pause_restart">Recommencer</string>
+    <string name="pause_rules">Règles</string>
+    <string name="pause_quit">Quitter</string>
+    <string name="pause_quit_saved">Votre partie est gardée : vous la retrouverez à l’accueil.</string>
+    <string name="resign_title">Abandonner la partie ?</string>
+    <string name="resign_message">Votre ami gagnera cette partie.</string>
+    <string name="resign_confirm">Abandonner</string>
+    <string name="resign_dismiss">Rester</string>
+
+    <!-- En ligne, pendant la partie -->
+    <string name="room_code_title">Code du salon</string>
+    <string name="room_code_help">Donnez ce code à votre ami : il le tape dans « En ligne », puis « Rejoindre ».</string>
+    <string name="room_code_spoken">Code du salon : %1$s</string>
+    <string name="room_broken_title">Salon illisible</string>
+    <string name="room_broken_message">La partie ne peut pas continuer. Ouvrez un nouveau salon.</string>
+    <string name="room_broken_leave">Revenir à l’accueil</string>
+
+    <!-- Fin de partie -->
+    <string-array name="result_win_titles">
+        <item>Victoire !</item>
+        <item>Bien joué !</item>
+        <item>Quelle partie !</item>
+        <item>Chapeau !</item>
+        <item>Du grand art !</item>
+        <item>Imparable !</item>
+        <item>La main sûre !</item>
+        <item>Le village applaudit !</item>
+    </string-array>
+    <string-array name="result_loss_titles">
+        <item>Perdu, de peu</item>
+        <item>Ce sera la prochaine</item>
+        <item>Bien tenté</item>
+        <item>La revanche vous attend</item>
+        <item>Pas cette fois</item>
+        <item>On apprend en jouant</item>
+        <item>Coriace, celui-là</item>
+        <item>Encore une ?</item>
+    </string-array>
+    <string-array name="result_draw_titles">
+        <item>Égalité</item>
+        <item>Personne ne cède</item>
+        <item>Match nul</item>
+        <item>Dos à dos</item>
+    </string-array>
+    <string name="result_duo_win">%1$s gagne !</string>
+    <string name="reason_score">Plus de la moitié des graines récoltées.</string>
+    <string name="reason_famine">Plus aucune graine à semer : chacun garde les siennes.</string>
+    <string name="reason_blocked_awale">La partie tournait en rond : chacun garde ses graines.</string>
+    <string name="reason_blocked_dames">Plus aucun coup possible.</string>
+    <string name="reason_draw">Quarante coups sans prise ni pion avancé.</string>
+    <string name="reason_resign">Abandon.</string>
+    <plurals name="result_moves">
+        <item quantity="one">Partie pliée en %1$d coup</item>
+        <item quantity="other">Partie pliée en %1$d coups</item>
+    </plurals>
+    <plurals name="result_level_wins">
+        <item quantity="one">%1$d victoire à ce niveau</item>
+        <item quantity="other">%1$d victoires à ce niveau</item>
+    </plurals>
+    <plurals name="result_streak">
+        <item quantity="one">Série lancée : %1$d jour</item>
+        <item quantity="other">Série : %1$d jours d’affilée</item>
+    </plurals>
+    <string name="result_next_level">Défier %1$s</string>
+    <string name="result_again">Rejouer</string>
+    <string name="result_revenge">Revanche</string>
+    <string name="result_new_room">Nouveau salon</string>
+    <string name="result_home">Accueil</string>
+
+    <!-- Salon -->
+    <string name="lobby_title">Jouer en ligne</string>
+    <string name="lobby_subtitle">%1$s, avec un ami, sans compte</string>
+    <string name="lobby_name">Votre prénom</string>
+    <string name="lobby_create">Ouvrir un salon</string>
+    <string name="lobby_create_help">Vous recevez un code à donner à votre ami.</string>
+    <string name="lobby_or">ou</string>
+    <string name="lobby_code">Code reçu</string>
+    <string name="lobby_join">Rejoindre</string>
+    <string name="lobby_working">Connexion au salon…</string>
+    <string name="lobby_fair">Les coups des deux joueurs sont enregistrés dans le salon : chacun peut vérifier qu’aucun hasard n’est truqué.</string>
+    <string name="online_error_not_configured">Le jeu en ligne n’est pas encore ouvert dans cette version.</string>
+    <string name="online_error_network">Pas de connexion. Vérifiez le réseau, puis réessayez.</string>
+    <string name="online_error_not_found">Aucun salon ne porte ce code.</string>
+    <string name="online_error_full">Ce salon a déjà ses deux joueurs.</string>
+    <string name="online_error_refused">Le salon a refusé la demande. Réessayez dans un instant.</string>
+
+    <!-- Règles -->
+    <string name="rules_title">Règles</string>
+    <string name="rules_awale_subtitle">Awalé, variante abapa des tournois</string>
+    <string name="rules_dames_subtitle">Dames sur 64 cases</string>
+    <string-array name="rules_awale">
+        <item>Chaque joueur a six cases, quatre graines dans chacune. Le but : récolter 25 graines ou plus.</item>
+        <item>À votre tour, prenez toutes les graines d’une de vos cases et semez-les une à une dans les cases suivantes, vers la droite puis chez l’adversaire.</item>
+        <item>Si votre dernière graine tombe chez l’adversaire dans une case qui passe à 2 ou 3 graines, vous les récoltez, ainsi que celles des cases précédentes qui en ont aussi 2 ou 3.</item>
+        <item>Avec douze graines ou plus, le semis fait le tour du plateau et saute la case de départ.</item>
+        <item>On ne peut pas affamer l’adversaire : s’il n’a plus de graines, vous devez lui en donner si un coup le permet.</item>
+        <item>Si plus personne ne peut jouer, chacun garde les graines de son camp.</item>
+    </string-array>
+    <string-array name="rules_dames">
+        <item>Chaque joueur a douze pions sur les cases sombres. Le but : prendre ou bloquer tous les pions adverses.</item>
+        <item>Un pion avance d’une case en diagonale. Il prend en sautant par-dessus une pièce voisine, vers l’avant comme vers l’arrière.</item>
+        <item>La prise est obligatoire, et il faut choisir le coup qui prend le plus de pièces. Une rafle enchaîne plusieurs sauts.</item>
+        <item>Un pion qui termine son coup sur la dernière rangée devient une dame.</item>
+        <item>La dame se déplace d’autant de cases qu’elle veut sur une diagonale, et prend de loin.</item>
+        <item>Quarante coups de suite sans prise ni pion avancé : la partie est nulle.</item>
+    </string-array>
+
+    <!-- Réglages -->
+    <string name="settings_title">Réglages</string>
+    <string name="settings_sfx">Sons</string>
+    <string name="settings_haptics">Vibrations</string>
+    <string name="settings_reset">Effacer ma progression</string>
+    <string name="settings_reset_title">Tout effacer ?</string>
+    <string name="settings_reset_message">Victoires, série et parties en cours seront perdues.</string>
+    <string name="settings_reset_confirm">Tout effacer</string>
+    <string name="settings_reset_dismiss">Annuler</string>
+    <string name="settings_version">Palabre %1$s</string>
+    <string name="settings_fair">Sans compte, sans publicité, hasard vérifiable.</string>
+</resources>

@@ -1,0 +1,91 @@
+package dev.kevin.palabre.ui.game
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import dev.kevin.palabre.domain.game.GameId
+import dev.kevin.palabre.presentation.match.PlayerUi
+import dev.kevin.palabre.resources.Res
+import dev.kevin.palabre.resources.player_turn_mark
+import dev.kevin.palabre.ui.text.playerName
+import dev.kevin.palabre.ui.text.scoreText
+import dev.kevin.palabre.ui.theme.Dimens
+import dev.kevin.palabre.ui.theme.PalabreColors
+import dev.kevin.palabre.ui.theme.PalabreTheme
+import dev.kevin.palabre.ui.theme.Spacing
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * Carte d'un joueur : sa pièce (claire pour le siège 0, sombre et pointée pour le siège 1), son nom
+ * et son score. Celui qui a la main a un liseré safran épais et la mention « joue ».
+ */
+@Composable
+fun PlayerCard(
+    player: PlayerUi,
+    game: GameId,
+    level: Int,
+    modifier: Modifier = Modifier,
+) {
+    val name = playerName(player, level)
+    val score = scoreText(game, player.score)
+    val turn = stringResource(Res.string.player_turn_mark)
+    val shape = RoundedCornerShape(Dimens.cardRadius)
+    val line by animateColorAsState(if (player.isActive) PalabreColors.Saffron else PalabreColors.PanelLine)
+    Row(
+        modifier =
+            modifier
+                .heightIn(min = Dimens.iconButton)
+                .clip(shape)
+                .background(PalabreColors.Panel)
+                .border(if (player.isActive) Dimens.ring else Dimens.border, line, shape)
+                .padding(horizontal = Spacing.m, vertical = Spacing.s)
+                .semantics(
+                    mergeDescendants = true,
+                ) { contentDescription = if (player.isActive) "$name, $score, $turn" else "$name, $score" },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+    ) {
+        Canvas(Modifier.size(Dimens.avatar)) {
+            val r = size.minDimension / 2
+            val c = Offset(size.width / 2, size.height / 2)
+            if (player.seat == 0) {
+                drawCircle(PalabreColors.PieceLightShade, r, c)
+                drawCircle(PalabreColors.PieceLight, r * 0.9f, Offset(c.x, c.y - r * 0.06f))
+                drawCircle(PalabreColors.PieceLightShade, r * 0.55f, c, style = Stroke(r * 0.1f))
+            } else {
+                drawCircle(PalabreColors.PieceDarkShade, r, c)
+                drawCircle(PalabreColors.PieceDark, r * 0.9f, Offset(c.x, c.y - r * 0.06f))
+                drawCircle(PalabreColors.Saffron, r * 0.55f, c, style = Stroke(r * 0.1f))
+                drawCircle(PalabreColors.Saffron, r * 0.16f, c)
+            }
+        }
+        Column(Modifier.weight(1f)) {
+            Text(name, style = PalabreTheme.type.button, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                if (player.isActive) "$score · $turn" else score,
+                style = PalabreTheme.type.bodySmall.copy(color = if (player.isActive) PalabreColors.Saffron else PalabreColors.CreamDim),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
