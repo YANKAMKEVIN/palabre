@@ -280,9 +280,8 @@ class MatchPresenter<S, M, B>(
         if (latest != null) {
             val arrived = room?.isFull != true && latest.isFull
             room = latest
-            if (controller.plies == 0 && latest.moves.isEmpty() && controller.record.starter != latest.starter) {
-                controller = MatchController(game, latest.record())
-            }
+            // Le salon décide de qui commence : on s'y aligne, même s'il contient déjà des coups (partie rejointe en cours).
+            if (controller.record.starter != latest.starter) rebuildFrom(latest)
             if (arrived) deps.feedback.pick()
             if (!busy) syncWithRoom(latest)
         }

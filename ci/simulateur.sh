@@ -16,7 +16,10 @@ xcrun simctl install "$DEVICE" "$APP"
 xcrun simctl launch "$DEVICE" dev.kevin.palabre
 sleep 20
 xcrun simctl io "$DEVICE" screenshot "$OUT/ios-titre.png"
-if ! xcrun simctl spawn "$DEVICE" launchctl list | grep -q "dev.kevin.palabre"; then
+# La liste est lue en entier avant d'y chercher l'appli : avec pipefail, un grep qui s'arrête au premier
+# résultat coupe le tube et fait passer une appli vivante pour morte.
+SERVICES=$(xcrun simctl spawn "$DEVICE" launchctl list)
+if ! grep -q "dev.kevin.palabre" <<<"$SERVICES"; then
   echo "::error::L'appli iOS s'est arrêtée au démarrage"
   xcrun simctl spawn "$DEVICE" log show --last 2m --predicate 'process == "Palabre"' > "$OUT/journal.txt" || true
   exit 1

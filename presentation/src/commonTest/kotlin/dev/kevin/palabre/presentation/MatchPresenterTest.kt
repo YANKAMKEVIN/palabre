@@ -6,6 +6,7 @@ import dev.kevin.palabre.domain.dames.DamesGame
 import dev.kevin.palabre.domain.dames.DamesMove
 import dev.kevin.palabre.domain.dames.DamesState
 import dev.kevin.palabre.domain.game.GameId
+import dev.kevin.palabre.domain.match.MatchController
 import dev.kevin.palabre.domain.model.MatchMode
 import dev.kevin.palabre.domain.model.MatchRecord
 import dev.kevin.palabre.domain.model.Progress
@@ -311,6 +312,39 @@ class MatchPresenterTest {
             assertNull(hostWorld.repo.progress.value.current[GameId.AWALE], "une partie en ligne ne se garde pas en local")
             host.onEvent(MatchEvent.ReplayClicked)
             assertEquals(Route.Lobby(GameId.AWALE), hostWorld.navigator.current)
+        }
+
+    @Test
+    fun `en ligne - l'ami publie ses coups directement dans le salon - la partie va au bilan quel que soit le premier`() =
+        presenterTest { scope ->
+            for (starter in 0..1) {
+                val net = FakeOnlineRepository()
+                val world = World(online = net)
+                net.create(GameId.AWALE, "Kevin", starter = starter)
+                val host = awale(world, GameLaunch.Online(GameId.AWALE, "ABCDEF", seat = 0))
+                host.start(scope)
+                net.join("ABCDEF", "Awa")
+                var idle = 0
+                while (host.state.value.result == null) {
+                    val pit = host.state.value.playable()
+                    val room = net.rooms.getValue("ABCDEF")
+                    val match =
+                        assertNotNull(
+                            dev.kevin.palabre.domain.match.MatchController
+                                .replay(AwaleGame, room.record()),
+                        )
+                    val moved =
+                        when {
+                            pit != null -> true.also { host.onEvent(MatchEvent.CellTapped(pit)) }
+                            match.end == null && match.turn == 1 ->
+                                true.also { net.sendMove("ABCDEF", room.moves.size, AwaleGame.notation(match.legal.first())) }
+                            else -> false
+                        }
+                    idle = if (moved) 0 else idle + 1
+                    assertTrue(idle < 400, "bloquée (premier = $starter) après ${room.moves.size} coups, fin = ${match.end}")
+                    kotlinx.coroutines.delay(3)
+                }
+            }
         }
 
     @Test
