@@ -38,6 +38,7 @@ import kotlinx.coroutines.runBlocking
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
+import javax.swing.SwingUtilities
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -96,6 +97,12 @@ class AppJourneyTest {
     private fun ComposeUiTest.tap(tag: String) {
         waitTag(tag)
         onNodeWithTag(tag).performClick()
+        settle()
+    }
+
+    /** Attend que le fil principal ait traité le geste (les ViewModels y travaillent), puis que l'écran soit à jour. */
+    private fun ComposeUiTest.settle() {
+        if (!SwingUtilities.isEventDispatchThread()) SwingUtilities.invokeAndWait { }
         waitForIdle()
     }
 
@@ -111,7 +118,7 @@ class AppJourneyTest {
     private fun ComposeUiTest.playPit(): Boolean {
         val pit = playablePit() ?: return false
         onNodeWithTag("case-$pit").performSemanticsAction(SemanticsActions.OnClick)
-        waitForIdle()
+        settle()
         return true
     }
 
@@ -123,7 +130,7 @@ class AppJourneyTest {
                 .mapNotNull { it.config.getOrNull(SemanticsProperties.TestTag) }
         val tag = tags.firstOrNull { it.startsWith("cible-") } ?: tags.firstOrNull { it.startsWith("piece-") } ?: return false
         onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
-        waitForIdle()
+        settle()
         return true
     }
 
@@ -137,7 +144,7 @@ class AppJourneyTest {
     }
 
     @Test
-    fun `premiere partie d'awale - guidee, mise en pause, reprise et jouee jusqu'au bilan`() =
+    fun `premiere partie d'awale - guidee - mise en pause - reprise et jouee jusqu'au bilan`() =
         journey {
             // Un toucher sépare l'accueil du plateau.
             tap("jouer")
@@ -220,7 +227,7 @@ class AppJourneyTest {
         }
 
     @Test
-    fun `en ligne - ouvrir un salon, attendre l'ami, jouer la partie`() =
+    fun `en ligne - ouvrir un salon - attendre l'ami - jouer la partie`() =
         journey {
             tap("en-ligne")
             waitTag("ecran-salon")
@@ -235,11 +242,17 @@ class AppJourneyTest {
             // L'ami rejoint depuis « son » téléphone, puis joue le premier coup légal à chaque tour.
             runBlocking { online.join(InMemoryOnlineRepository.CODE, "Awa") }
             waitGone("code-salon")
+            // Quelques tours de vraie partie, puis l'ami abandonne : la partie complète en ligne est jouée dans
+            // les tests du présentateur, ici on vérifie que l'écran suit le salon du premier coup au bilan.
             var turns = 0
-            while (!exists("resultat") && turns < MAX_GESTURES) {
+            val deadline = System.nanoTime() + ONLINE_GAME_BUDGET_NS
+            while (turns < ONLINE_TURNS && !exists("resultat")) {
+                assertFalse(exists("salon-casse"), "le salon ne doit pas se casser en cours de partie")
+                assertTrue(System.nanoTime() < deadline, "partie en ligne bloquée après $turns coups : ${online.only()}")
                 if (playPit() || friendPlays()) turns++ else waitForIdle()
                 Thread.sleep(2)
             }
+            runBlocking { online.resign(InMemoryOnlineRepository.CODE, GUEST_SEAT) }
             waitTag("resultat")
             assertEquals(1, progress().tally(GameId.AWALE, MatchMode.ONLINE).total)
             assertNull(progress().current[GameId.AWALE], "une partie en ligne ne se garde pas en local")
@@ -325,6 +338,8 @@ class AppJourneyTest {
     private companion object {
         const val TIMEOUT = 20_000L
         const val MAX_GESTURES = 2500
+        const val ONLINE_GAME_BUDGET_NS = 30_000_000_000L
+        const val ONLINE_TURNS = 12
         const val PITS = 12
         const val CELLS = 64
         const val GUEST_SEAT = 1

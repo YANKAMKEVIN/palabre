@@ -16,7 +16,7 @@ import kotlin.test.assertTrue
 
 class BoardAdaptersTest {
     @Test
-    fun `awale - cases jouables, conseil, et semis rejoue graine par graine`() {
+    fun `awale - cases jouables - conseil - et semis rejoue graine par graine`() {
         val start = Awale.initialState()
         val first = AwaleBoardAdapter.project(BoardInput(start, null, null, Awale.legalMoves(start), emptyList(), 3, true, 0, 0))
         assertEquals(12, first.pits.size)
@@ -38,7 +38,7 @@ class BoardAdaptersTest {
     }
 
     @Test
-    fun `awale - toucher, effets et duree`() {
+    fun `awale - toucher - effets et duree`() {
         val s = Awale.initialState()
         assertEquals(TapResult.Play(4), AwaleBoardAdapter.tap(s, Awale.legalMoves(s), emptyList(), 4))
         assertEquals(TapResult.Ignore, AwaleBoardAdapter.tap(s, Awale.legalMoves(s), emptyList(), 9))

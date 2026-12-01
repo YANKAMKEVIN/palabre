@@ -55,7 +55,7 @@ object RoomCodes {
     const val LENGTH = 6
     const val ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
-    fun generate(random: Random): String = String(CharArray(LENGTH) { ALPHABET[random.nextInt(ALPHABET.length)] })
+    fun generate(random: Random): String = CharArray(LENGTH) { ALPHABET[random.nextInt(ALPHABET.length)] }.concatToString()
 
     /** Met en forme ce que le joueur a tapé (majuscules, sans espaces ni tirets) ; null si ce n'est pas un code. */
     fun normalize(input: String): String? {

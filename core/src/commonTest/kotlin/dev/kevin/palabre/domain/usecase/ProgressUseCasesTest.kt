@@ -24,7 +24,7 @@ class ProgressUseCasesTest {
     private val dames = MatchRecord(GameId.DAMES, MatchMode.DUO, level = 1, starter = 1)
 
     @Test
-    fun `une partie en cours par jeu, gardee puis effacee`() {
+    fun `une partie en cours par jeu - gardee puis effacee`() {
         SaveCurrentMatchUseCase(repo)(awale)
         SaveCurrentMatchUseCase(repo)(dames)
         val p = ObserveProgressUseCase(repo)().value
@@ -37,7 +37,7 @@ class ProgressUseCasesTest {
     }
 
     @Test
-    fun `fin de partie - bilan par jeu, mode et niveau, partie en cours effacee`() {
+    fun `fin de partie - bilan par jeu - mode et niveau - partie en cours effacee`() {
         SaveCurrentMatchUseCase(repo)(awale)
         val record = RecordMatchResultUseCase(repo)
         val first = record(awale, MatchResult.WIN, today = 100)
@@ -61,7 +61,7 @@ class ProgressUseCasesTest {
     }
 
     @Test
-    fun `serie quotidienne - le lendemain la prolonge, un trou la relance`() {
+    fun `serie quotidienne - le lendemain la prolonge - un trou la relance`() {
         val record = RecordMatchResultUseCase(repo)
         assertEquals(Streak(10, 1, 1), record(awale, MatchResult.WIN, 10).streak)
         val same = record(awale, MatchResult.WIN, 10)
@@ -74,7 +74,7 @@ class ProgressUseCasesTest {
     }
 
     @Test
-    fun `reglages, nom et remise a zero`() {
+    fun `reglages - nom et remise a zero`() {
         UpdateSettingsUseCase(repo)() { it.copy(music = 0.0, haptics = false) }
         assertEquals(0.0, repo.progress.value.settings.music)
         assertFalse(repo.progress.value.settings.haptics)
@@ -100,7 +100,7 @@ class ProgressUseCasesTest {
     }
 
     @Test
-    fun `l'adversaire et le conseil choisissent un coup legal, toujours le meme pour une meme graine`() =
+    fun `l'adversaire et le conseil choisissent un coup legal - toujours le meme pour une meme graine`() =
         runTest {
             val choose = ChooseAiMoveUseCase()
             val s = AwaleGame.initial(0)

@@ -29,7 +29,7 @@ class SearchTest {
     }
 
     @Test
-    fun `meme position, meme reglage, meme graine - meme coup et meme nombre de positions`() {
+    fun `meme position - meme reglage - meme graine - meme coup et meme nombre de positions`() {
         val s = Awale.initialState()
         val a = assertNotNull(Search(AwaleGame).best(s, strong, 42))
         val b = assertNotNull(Search(AwaleGame).best(s, strong, 42))
@@ -50,7 +50,7 @@ class SearchTest {
     }
 
     @Test
-    fun `aux dames, evite de donner une piece et prend ce qui se donne`() {
+    fun `aux dames - evite de donner une piece et prend ce qui se donne`() {
         val cells = MutableList(64) { DamesState.EMPTY }
         cells[5 * 8 + 2] = DamesState.MAN_0
         cells[7 * 8 + 6] = DamesState.MAN_0
@@ -105,7 +105,7 @@ class SearchTest {
     }
 
     @Test
-    fun `niveaux - quatre par jeu, plafond des parcours automatises`() {
+    fun `niveaux - quatre par jeu - plafond des parcours automatises`() {
         for (id in GameId.entries) {
             val levels = AiLevels.of(id)
             assertEquals(AiLevels.COUNT, levels.size)

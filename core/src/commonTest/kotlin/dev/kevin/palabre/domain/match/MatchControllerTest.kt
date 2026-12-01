@@ -16,7 +16,7 @@ class MatchControllerTest {
     private val base = MatchRecord(GameId.AWALE, MatchMode.AI, level = 2, starter = 0, seed = 9)
 
     @Test
-    fun `joue, enregistre et annule`() {
+    fun `joue - enregistre et annule`() {
         val c = MatchController(AwaleGame, base)
         assertEquals(0, c.turn)
         assertTrue(c.play(2))

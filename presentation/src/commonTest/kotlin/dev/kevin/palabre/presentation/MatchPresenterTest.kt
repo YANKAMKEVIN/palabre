@@ -6,6 +6,7 @@ import dev.kevin.palabre.domain.dames.DamesGame
 import dev.kevin.palabre.domain.dames.DamesMove
 import dev.kevin.palabre.domain.dames.DamesState
 import dev.kevin.palabre.domain.game.GameId
+import dev.kevin.palabre.domain.match.MatchController
 import dev.kevin.palabre.domain.model.MatchMode
 import dev.kevin.palabre.domain.model.MatchRecord
 import dev.kevin.palabre.domain.model.Progress
@@ -75,7 +76,7 @@ class MatchPresenterTest {
     }
 
     @Test
-    fun `premiere partie d'awale contre le telephone - guidee, jouee jusqu'au bout, bilan enregistre`() =
+    fun `premiere partie d'awale contre le telephone - guidee - jouee jusqu'au bout - bilan enregistre`() =
         presenterTest { scope ->
             val world = World()
             val p = awale(world, GameLaunch.Ai(GameId.AWALE, 1))
@@ -109,7 +110,7 @@ class MatchPresenterTest {
         }
 
     @Test
-    fun `chaque coup est sauvegarde, la partie se reprend la ou elle en etait, et s'annule`() =
+    fun `chaque coup est sauvegarde - la partie se reprend la ou elle en etait - et s'annule`() =
         presenterTest { scope ->
             val world = World(Progress(learned = setOf(GameId.AWALE)), seed = 4)
             val p = awale(world, GameLaunch.Ai(GameId.AWALE, 2))
@@ -160,7 +161,7 @@ class MatchPresenterTest {
         }
 
     @Test
-    fun `dames a deux - les deux cotes jouent, un toucher sans effet est signale`() =
+    fun `dames a deux - les deux cotes jouent - un toucher sans effet est signale`() =
         presenterTest { scope ->
             val world = World()
             val p = dames(world, GameLaunch.Duo(GameId.DAMES))
@@ -211,7 +212,7 @@ class MatchPresenterTest {
         }
 
     @Test
-    fun `pause, regles, recommencer, quitter en gardant la partie`() =
+    fun `pause - regles - recommencer - quitter en gardant la partie`() =
         presenterTest { scope ->
             val world = World(Progress(learned = setOf(GameId.AWALE)))
             world.navigator.open(Route.Game(GameLaunch.Ai(GameId.AWALE, 1)))
@@ -314,6 +315,39 @@ class MatchPresenterTest {
         }
 
     @Test
+    fun `en ligne - l'ami publie ses coups directement dans le salon - la partie va au bilan quel que soit le premier`() =
+        presenterTest { scope ->
+            for (starter in 0..1) {
+                val net = FakeOnlineRepository()
+                val world = World(online = net)
+                net.create(GameId.AWALE, "Kevin", starter = starter)
+                val host = awale(world, GameLaunch.Online(GameId.AWALE, "ABCDEF", seat = 0))
+                host.start(scope)
+                net.join("ABCDEF", "Awa")
+                var idle = 0
+                while (host.state.value.result == null) {
+                    val pit = host.state.value.playable()
+                    val room = net.rooms.getValue("ABCDEF")
+                    val match =
+                        assertNotNull(
+                            dev.kevin.palabre.domain.match.MatchController
+                                .replay(AwaleGame, room.record()),
+                        )
+                    val moved =
+                        when {
+                            pit != null -> true.also { host.onEvent(MatchEvent.CellTapped(pit)) }
+                            match.end == null && match.turn == 1 ->
+                                true.also { net.sendMove("ABCDEF", room.moves.size, AwaleGame.notation(match.legal.first())) }
+                            else -> false
+                        }
+                    idle = if (moved) 0 else idle + 1
+                    assertTrue(idle < 400, "bloquée (premier = $starter) après ${room.moves.size} coups, fin = ${match.end}")
+                    kotlinx.coroutines.delay(3)
+                }
+            }
+        }
+
+    @Test
     fun `en ligne - quitter une partie engagee demande confirmation et donne la victoire a l'autre`() =
         presenterTest { scope ->
             val net = FakeOnlineRepository()
@@ -348,7 +382,7 @@ class MatchPresenterTest {
         }
 
     @Test
-    fun `en ligne - reseau coupe puis revenu, le coup finit par partir`() =
+    fun `en ligne - reseau coupe puis revenu - le coup finit par partir`() =
         presenterTest { scope ->
             val net = FakeOnlineRepository()
             val world = World(online = net)
@@ -386,7 +420,7 @@ class MatchPresenterTest {
         }
 
     @Test
-    fun `en ligne - un salon incoherent est signale, un coup refuse realigne sur le salon`() =
+    fun `en ligne - un salon incoherent est signale - un coup refuse realigne sur le salon`() =
         presenterTest { scope ->
             val net = FakeOnlineRepository()
             net.create(GameId.AWALE, "Kevin", starter = 0)

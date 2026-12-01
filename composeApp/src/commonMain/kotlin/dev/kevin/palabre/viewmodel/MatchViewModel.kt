@@ -19,6 +19,7 @@ import dev.kevin.palabre.presentation.match.MatchPresenter
 import dev.kevin.palabre.presentation.match.MatchUiState
 import dev.kevin.palabre.presentation.navigation.GameLaunch
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 
 /**
  * ViewModel d'une partie : il ne fait que donner un cycle de vie d'écran au [MatchPresenter], qui
@@ -41,7 +42,14 @@ abstract class MatchViewModel<S, M, B>(
         presenter.start(viewModelScope)
     }
 
-    fun onEvent(event: MatchEvent) = presenter.onEvent(event)
+    /**
+     * Le présentateur n'est touché que depuis le fil principal : ses coroutines y tournent déjà, et un
+     * geste arrivé d'un autre fil (parcours automatisés) y est reporté au lieu de le modifier en parallèle.
+     * Sur le fil principal, l'envoi est immédiat.
+     */
+    fun onEvent(event: MatchEvent) {
+        viewModelScope.launch { presenter.onEvent(event) }
+    }
 
     /** Une graine du semis vient de tomber à l'écran (son et vibration au rythme de l'animation). */
     fun onStep(
