@@ -25,6 +25,7 @@ dependencyResolutionManagement {
  *  - kit:core     socle réutilisable par tous les jeux, Kotlin pur (hasard reproductible, sauvegarde versionnée, pile d'écrans)
  *  - kit:ui       socle réutilisable, Compose Multiplatform (vibrations, sons, stockage, retour, veille, composants)
  *  - core         les jeux en Kotlin pur : domaine (règles, IA, parties, salons) et données (sauvegarde, réseau)
+ *  - presentation état des écrans et logique de présentation, en Kotlin pur (testable sans SDK Android)
  *  - composeApp   les jeux à l'écran : présentation (ViewModels) et interface Compose, partagée Android + iOS
  *  - androidApp   l'appli Android (coquille fine autour de composeApp)
  *  - iosApp       (hors Gradle) l'appli iOS : projet Xcode généré par XcodeGen, coquille SwiftUI fine
@@ -36,6 +37,7 @@ val hasAndroidSdk = System.getenv("ANDROID_HOME") != null || System.getenv("ANDR
 
 include(":kit:core")
 include(":core")
+include(":presentation")
 if (hasAndroidSdk) {
     include(":kit:ui")
     include(":composeApp")
