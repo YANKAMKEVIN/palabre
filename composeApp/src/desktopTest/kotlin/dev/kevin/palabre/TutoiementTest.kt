@@ -18,10 +18,11 @@ class TutoiementTest {
 
     @Test
     fun tousLesTextesTutoientLeJoueur() {
-        val textes = File("src/commonMain/composeResources")
-            .walkTopDown()
-            .filter { it.isFile && it.name == "strings.xml" }
-            .toList()
+        val textes =
+            File("src/commonMain/composeResources")
+                .walkTopDown()
+                .filter { it.isFile && it.name == "strings.xml" }
+                .toList()
         assertTrue(textes.isNotEmpty(), "aucun strings.xml trouvé depuis ${File(".").absolutePath}")
         val fautes = mutableListOf<String>()
         for (fichier in textes) {
