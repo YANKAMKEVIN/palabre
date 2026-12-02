@@ -41,11 +41,11 @@
     <string name="level_4">Maître</string>
 
     <!-- Joueurs -->
-    <string name="player_you">Vous</string>
+    <string name="player_you">Toi</string>
     <string name="player_ai_level">Téléphone · %1$s</string>
     <string name="player_first">Joueur 1</string>
     <string name="player_second">Joueur 2</string>
-    <string name="player_friend">Votre ami</string>
+    <string name="player_friend">Ton ami</string>
     <plurals name="score_seeds">
         <item quantity="one">%1$d graine</item>
         <item quantity="other">%1$d graines</item>
@@ -60,18 +60,18 @@
     <string name="action_menu">Pause</string>
     <string name="action_undo">Annuler mon dernier coup</string>
     <string name="action_hint">Demander un conseil</string>
-    <string name="status_your_turn">À vous de jouer</string>
+    <string name="status_your_turn">À toi de jouer</string>
     <string name="status_turn_of">Au tour de %1$s</string>
     <string name="status_thinking">Le téléphone réfléchit…</string>
-    <string name="status_waiting_guest">En attente de votre ami…</string>
+    <string name="status_waiting_guest">En attente de ton ami…</string>
     <string name="status_ended">Partie terminée</string>
     <string name="status_must_capture">Prise obligatoire</string>
     <string name="status_offline">Connexion perdue, nouvel essai…</string>
-    <string name="tip_awale_0">Touchez une de vos cases entourées de safran : ses graines se sèment une à une vers la droite.</string>
-    <string name="tip_awale_1">Finissez dans une case adverse qui passe à 2 ou 3 graines : vous les récoltez.</string>
-    <string name="tip_awale_2">Le premier à 25 graines gagne. L’ampoule vous souffle un bon coup.</string>
-    <string name="tip_dames_0">Touchez un pion entouré, puis la case marquée d’un point pour l’y poser.</string>
-    <string name="tip_dames_1">Sautez par-dessus un pion adverse pour le prendre : la prise est obligatoire.</string>
+    <string name="tip_awale_0">Touche une de tes cases entourées de safran : ses graines se sèment une à une vers la droite.</string>
+    <string name="tip_awale_1">Finis dans une case adverse qui passe à 2 ou 3 graines : tu les récoltes.</string>
+    <string name="tip_awale_2">Le premier à 25 graines gagne. L’ampoule te souffle un bon coup.</string>
+    <string name="tip_dames_0">Touche un pion entouré, puis la case marquée d’un point pour l’y poser.</string>
+    <string name="tip_dames_1">Saute par-dessus un pion adverse pour le prendre : la prise est obligatoire.</string>
     <string name="tip_dames_2">Un pion qui atteint le fond devient une dame et file sur toute la diagonale.</string>
     <string name="state_advised">conseillée</string>
     <string name="board_dames">Damier</string>
@@ -88,18 +88,18 @@
     <string name="pause_restart">Recommencer</string>
     <string name="pause_rules">Règles</string>
     <string name="pause_quit">Quitter</string>
-    <string name="pause_quit_saved">Votre partie est gardée : vous la retrouverez à l’accueil.</string>
+    <string name="pause_quit_saved">Ta partie est gardée : tu la retrouveras à l’accueil.</string>
     <string name="resign_title">Abandonner la partie ?</string>
-    <string name="resign_message">Votre ami gagnera cette partie.</string>
+    <string name="resign_message">Ton ami gagnera cette partie.</string>
     <string name="resign_confirm">Abandonner</string>
     <string name="resign_dismiss">Rester</string>
 
     <!-- En ligne, pendant la partie -->
     <string name="room_code_title">Code du salon</string>
-    <string name="room_code_help">Donnez ce code à votre ami : il le tape dans « En ligne », puis « Rejoindre ».</string>
+    <string name="room_code_help">Donne ce code à ton ami : il le tape dans « En ligne », puis « Rejoindre ».</string>
     <string name="room_code_spoken">Code du salon : %1$s</string>
     <string name="room_broken_title">Salon illisible</string>
-    <string name="room_broken_message">La partie ne peut pas continuer. Ouvrez un nouveau salon.</string>
+    <string name="room_broken_message">La partie ne peut pas continuer. Ouvre un nouveau salon.</string>
     <string name="room_broken_leave">Revenir à l’accueil</string>
 
     <!-- Fin de partie -->
@@ -117,7 +117,7 @@
         <item>Perdu, de peu</item>
         <item>Ce sera la prochaine</item>
         <item>Bien tenté</item>
-        <item>La revanche vous attend</item>
+        <item>La revanche t’attend</item>
         <item>Pas cette fois</item>
         <item>On apprend en jouant</item>
         <item>Coriace, celui-là</item>
@@ -157,19 +157,19 @@
     <!-- Salon -->
     <string name="lobby_title">Jouer en ligne</string>
     <string name="lobby_subtitle">%1$s, avec un ami, sans compte</string>
-    <string name="lobby_name">Votre prénom</string>
+    <string name="lobby_name">Ton prénom</string>
     <string name="lobby_create">Ouvrir un salon</string>
-    <string name="lobby_create_help">Vous recevez un code à donner à votre ami.</string>
+    <string name="lobby_create_help">Tu reçois un code à donner à ton ami.</string>
     <string name="lobby_or">ou</string>
     <string name="lobby_code">Code reçu</string>
     <string name="lobby_join">Rejoindre</string>
     <string name="lobby_working">Connexion au salon…</string>
     <string name="lobby_fair">Les coups des deux joueurs sont enregistrés dans le salon : chacun peut vérifier qu’aucun hasard n’est truqué.</string>
     <string name="online_error_not_configured">Le jeu en ligne n’est pas encore ouvert dans cette version.</string>
-    <string name="online_error_network">Pas de connexion. Vérifiez le réseau, puis réessayez.</string>
+    <string name="online_error_network">Pas de connexion. Vérifie le réseau, puis réessaie.</string>
     <string name="online_error_not_found">Aucun salon ne porte ce code.</string>
     <string name="online_error_full">Ce salon a déjà ses deux joueurs.</string>
-    <string name="online_error_refused">Le salon a refusé la demande. Réessayez dans un instant.</string>
+    <string name="online_error_refused">Le salon a refusé la demande. Réessaie dans un instant.</string>
 
     <!-- Règles -->
     <string name="rules_title">Règles</string>
@@ -177,10 +177,10 @@
     <string name="rules_dames_subtitle">Dames sur 64 cases</string>
     <string-array name="rules_awale">
         <item>Chaque joueur a six cases, quatre graines dans chacune. Le but : récolter 25 graines ou plus.</item>
-        <item>À votre tour, prenez toutes les graines d’une de vos cases et semez-les une à une dans les cases suivantes, vers la droite puis chez l’adversaire.</item>
-        <item>Si votre dernière graine tombe chez l’adversaire dans une case qui passe à 2 ou 3 graines, vous les récoltez, ainsi que celles des cases précédentes qui en ont aussi 2 ou 3.</item>
+        <item>À ton tour, prends toutes les graines d’une de tes cases et sème-les une à une dans les cases suivantes, vers la droite puis chez l’adversaire.</item>
+        <item>Si ta dernière graine tombe chez l’adversaire dans une case qui passe à 2 ou 3 graines, tu les récoltes, ainsi que celles des cases précédentes qui en ont aussi 2 ou 3.</item>
         <item>Avec douze graines ou plus, le semis fait le tour du plateau et saute la case de départ.</item>
-        <item>On ne peut pas affamer l’adversaire : s’il n’a plus de graines, vous devez lui en donner si un coup le permet.</item>
+        <item>On ne peut pas affamer l’adversaire : s’il n’a plus de graines, tu dois lui en donner si un coup le permet.</item>
         <item>Si plus personne ne peut jouer, chacun garde les graines de son camp.</item>
     </string-array>
     <string-array name="rules_dames">
