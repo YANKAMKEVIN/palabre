@@ -49,6 +49,18 @@ modules en Kotlin pur sont inclus.
 - **Sauvegarde versionnée** : une partie quittée est toujours gardée, jamais écrasée sans confirmation.
 - **CI bloquante** : rien n'est publié si une étape échoue.
 
+Captures d'écran sans téléphone : `ScreenCapturesTest` (bureau) rend l'accueil, les règles, le salon, les
+réglages, une partie d'awalé, la pause, le bilan et le damier en téléphone debout (390 × 844 dp, densité 2),
+couché et sur ordinateur, dans `composeApp/build/reports/captures`. Quand seuls les journaux de la CI sont
+lisibles, lancer le travail « Captures dans le journal » (CI lancée à la main avec `captures` = vrai ; les
+autres travaux ne partent pas), puis reconstruire les images :
+
+```bash
+gh api -X POST repos/yankamkevin/palabre/actions/workflows/ci.yml/dispatches -f ref=<branche> -F 'inputs[captures]=true'
+gh api repos/yankamkevin/palabre/actions/jobs/<id>/logs > journal.txt
+python3 outils/captures-du-journal.py journal.txt captures/
+```
+
 ## Jeu en ligne
 
 Voir [docs/EN-LIGNE.md](docs/EN-LIGNE.md) : fonctionnement des salons et l'unique réglage à faire côté Firebase.
