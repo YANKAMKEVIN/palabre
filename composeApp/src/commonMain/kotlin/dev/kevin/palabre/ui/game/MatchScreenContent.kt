@@ -66,14 +66,15 @@ fun <B> MatchScreenContent(
         }
     }
     Natte(modifier.testTag("ecran-partie")) {
-        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().padding(Spacing.m)) {
+        // Le plateau n'a pas de marge : chaque case du damier garde au moins 44 dp, debout comme couché.
+        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
             val boardArea =
                 Modifier.graphicsLayer { translationX = shake.value * density }
             if (maxWidth > maxHeight * LANDSCAPE_RATIO) {
                 // Couché : les deux places et le bandeau à gauche, le plateau à droite, aussi grand que possible.
-                Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     Column(
-                        Modifier.fillMaxWidth(SIDE_FRACTION).widthIn(max = SIDE_MAX).fillMaxHeight(),
+                        Modifier.fillMaxWidth(SIDE_FRACTION).widthIn(max = SIDE_MAX).fillMaxHeight().padding(Spacing.m),
                         verticalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterVertically),
                     ) {
                         TopSeat(state, onEvent)
@@ -83,11 +84,11 @@ fun <B> MatchScreenContent(
                     Box(Modifier.weight(1f).fillMaxHeight().then(boardArea), contentAlignment = Alignment.Center) { board() }
                 }
             } else {
-                Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    TopSeat(state, onEvent)
-                    StatusBanner(state, notice, Modifier.padding(horizontal = Spacing.s))
+                Column(Modifier.fillMaxSize().padding(vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    TopSeat(state, onEvent, Modifier.padding(horizontal = Spacing.m))
+                    StatusBanner(state, notice, Modifier.padding(horizontal = Spacing.l))
                     Box(Modifier.weight(1f).fillMaxWidth().then(boardArea), contentAlignment = Alignment.Center) { board() }
-                    BottomSeat(state, onEvent)
+                    BottomSeat(state, onEvent, Modifier.padding(horizontal = Spacing.m))
                 }
             }
         }
@@ -100,9 +101,10 @@ fun <B> MatchScreenContent(
 private fun <B> TopSeat(
     state: MatchUiState<B>,
     onEvent: (MatchEvent) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Row(
-        Modifier.fillMaxWidth(),
+        modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
@@ -121,9 +123,10 @@ private fun <B> TopSeat(
 private fun <B> BottomSeat(
     state: MatchUiState<B>,
     onEvent: (MatchEvent) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Row(
-        Modifier.fillMaxWidth(),
+        modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {

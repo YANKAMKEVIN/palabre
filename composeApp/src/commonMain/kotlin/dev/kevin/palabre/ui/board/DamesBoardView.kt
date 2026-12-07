@@ -260,4 +260,4 @@ private const val MOVING_SCALE = 1.08f
 private const val TRACE_ALPHA = 0.28f
 private const val STAR_POINTS = 5
 private const val RIM = 0.07f
-private val FRAME = 6.dp
+private val FRAME = 2.dp
