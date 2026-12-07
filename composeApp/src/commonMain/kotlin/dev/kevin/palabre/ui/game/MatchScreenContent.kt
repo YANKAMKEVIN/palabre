@@ -4,12 +4,15 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -17,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
 import dev.kevin.palabre.domain.model.MatchMode
 import dev.kevin.palabre.presentation.match.MatchEvent
 import dev.kevin.palabre.presentation.match.MatchStatus
@@ -33,9 +37,9 @@ import dev.kevin.palabre.resources.room_broken_leave
 import dev.kevin.palabre.resources.room_broken_message
 import dev.kevin.palabre.resources.room_broken_title
 import dev.kevin.palabre.ui.components.ConfirmOverlay
+import dev.kevin.palabre.ui.components.IconPlaque
 import dev.kevin.palabre.ui.components.PalabreIcons
-import dev.kevin.palabre.ui.components.RoundIconButton
-import dev.kevin.palabre.ui.components.ScreenBackground
+import dev.kevin.palabre.ui.natte.Natte
 import dev.kevin.palabre.ui.text.playerName
 import dev.kevin.palabre.ui.theme.PalabreColors
 import dev.kevin.palabre.ui.theme.Spacing
@@ -61,57 +65,95 @@ fun <B> MatchScreenContent(
             for (x in SHAKE) shake.animateTo(x, tween(SHAKE_STEP_MS))
         }
     }
-    ScreenBackground(modifier.testTag("ecran-partie")) {
-        Column(
-            Modifier.fillMaxSize().safeDrawingPadding().padding(vertical = Spacing.m),
-            verticalArrangement = Arrangement.spacedBy(Spacing.s),
-        ) {
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = Spacing.m),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-            ) {
-                PlayerCard(state.top, state.game, state.level, Modifier.weight(1f).testTag("joueur-haut"))
-                RoundIconButton(
-                    PalabreIcons.Menu,
-                    stringResource(Res.string.action_menu),
-                    { onEvent(MatchEvent.MenuClicked) },
-                    Modifier.testTag("menu"),
-                )
-            }
-            StatusBanner(state, notice, Modifier.padding(horizontal = Spacing.l))
-            Box(
-                Modifier.weight(1f).fillMaxWidth().graphicsLayer { translationX = shake.value * density },
-                contentAlignment = Alignment.Center,
-            ) { board() }
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = Spacing.m),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-            ) {
-                PlayerCard(state.bottom, state.game, state.level, Modifier.weight(1f).testTag("joueur-bas"))
-                if (state.mode == MatchMode.AI) {
-                    RoundIconButton(
-                        PalabreIcons.Undo,
-                        stringResource(Res.string.action_undo),
-                        { onEvent(MatchEvent.UndoClicked) },
-                        Modifier.testTag("annuler"),
-                        enabled = state.canUndo,
-                    )
+    Natte(modifier.testTag("ecran-partie")) {
+        // Le plateau n'a pas de marge : chaque case du damier garde au moins 44 dp, debout comme couché.
+        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+            val boardArea =
+                Modifier.graphicsLayer { translationX = shake.value * density }
+            if (maxWidth > maxHeight * LANDSCAPE_RATIO) {
+                // Couché : les deux places et le bandeau à gauche, le plateau à droite, aussi grand que possible.
+                Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    Column(
+                        Modifier
+                            .fillMaxWidth(SIDE_FRACTION)
+                            .widthIn(max = SIDE_MAX)
+                            .fillMaxHeight()
+                            .padding(Spacing.m),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterVertically),
+                    ) {
+                        TopSeat(state, onEvent)
+                        StatusBanner(state, notice, Modifier.weight(1f, fill = false))
+                        BottomSeat(state, onEvent)
+                    }
+                    Box(Modifier.weight(1f).fillMaxHeight().then(boardArea), contentAlignment = Alignment.Center) { board() }
                 }
-                if (state.mode != MatchMode.ONLINE) {
-                    RoundIconButton(
-                        PalabreIcons.Hint,
-                        stringResource(Res.string.action_hint),
-                        { onEvent(MatchEvent.HintClicked) },
-                        Modifier.testTag("conseil"),
-                        enabled = state.canHint,
-                        tint = PalabreColors.Jade,
-                    )
+            } else {
+                Column(Modifier.fillMaxSize().padding(vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    TopSeat(state, onEvent, Modifier.padding(horizontal = Spacing.m))
+                    StatusBanner(state, notice, Modifier.padding(horizontal = Spacing.l))
+                    Box(Modifier.weight(1f).fillMaxWidth().then(boardArea), contentAlignment = Alignment.Center) { board() }
+                    BottomSeat(state, onEvent, Modifier.padding(horizontal = Spacing.m))
                 }
             }
         }
         Overlays(state, onEvent)
+    }
+}
+
+/** La place du haut (l'adversaire) et le menu. */
+@Composable
+private fun <B> TopSeat(
+    state: MatchUiState<B>,
+    onEvent: (MatchEvent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+    ) {
+        PlayerCard(state.top, state.game, state.level, Modifier.weight(1f).testTag("joueur-haut"))
+        IconPlaque(
+            PalabreIcons.Menu,
+            stringResource(Res.string.action_menu),
+            { onEvent(MatchEvent.MenuClicked) },
+            Modifier.testTag("menu"),
+        )
+    }
+}
+
+/** La place du bas (ce téléphone) et les aides, sous le pouce. */
+@Composable
+private fun <B> BottomSeat(
+    state: MatchUiState<B>,
+    onEvent: (MatchEvent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+    ) {
+        PlayerCard(state.bottom, state.game, state.level, Modifier.weight(1f).testTag("joueur-bas"))
+        if (state.mode == MatchMode.AI) {
+            IconPlaque(
+                PalabreIcons.Undo,
+                stringResource(Res.string.action_undo),
+                { onEvent(MatchEvent.UndoClicked) },
+                Modifier.testTag("annuler"),
+                enabled = state.canUndo,
+            )
+        }
+        if (state.mode != MatchMode.ONLINE) {
+            IconPlaque(
+                PalabreIcons.Hint,
+                stringResource(Res.string.action_hint),
+                { onEvent(MatchEvent.HintClicked) },
+                Modifier.testTag("conseil"),
+                enabled = state.canHint,
+                tint = PalabreColors.Feuille,
+            )
+        }
     }
 }
 
@@ -175,3 +217,6 @@ private fun <B> Overlays(
 
 private val SHAKE = listOf(10f, -8f, 5f, 0f)
 private const val SHAKE_STEP_MS = 55
+private const val LANDSCAPE_RATIO = 1.25f
+private const val SIDE_FRACTION = 0.4f
+private val SIDE_MAX = 360.dp

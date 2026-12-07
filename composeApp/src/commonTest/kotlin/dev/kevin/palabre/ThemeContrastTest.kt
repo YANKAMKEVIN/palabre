@@ -9,8 +9,9 @@ import kotlin.test.Test
 import kotlin.test.assertTrue
 
 /**
- * La palette tient ses promesses de lisibilité : contrastes WCAG des textes sur leurs fonds, et pièces
- * des deux camps distinctes par leur seule clarté (donc aussi pour un joueur daltonien).
+ * L'habillage « Natte tressée et cauris » tient ses promesses de lisibilité, couleur par couleur telle que
+ * l'interface les emploie : textes sur la natte, sur le bois et sur la bande orange, repères du plateau,
+ * et pièces des deux camps distinctes par leur seule clarté (donc aussi pour un joueur daltonien).
  */
 class ThemeContrastTest {
     private fun contrast(
@@ -23,40 +24,45 @@ class ThemeContrastTest {
     }
 
     @Test
-    fun `le texte courant est tres lisible sur tous les fonds`() {
-        for (background in listOf(PalabreColors.Night, PalabreColors.Indigo, PalabreColors.Panel, PalabreColors.IndigoLight)) {
-            assertTrue(contrast(PalabreColors.Cream, background) >= 7f, "crème sur $background")
-            assertTrue(contrast(PalabreColors.CreamDim, background) >= 4.5f, "crème estompé sur $background")
+    fun `l'encre violette est tres lisible sur toute la natte`() {
+        for (background in listOf(PalabreColors.Paille, PalabreColors.PailleClaire, PalabreColors.PailleOmbre)) {
+            assertTrue(contrast(PalabreColors.Violet, background) >= 7f, "violet sur $background")
+            assertTrue(contrast(PalabreColors.VioletDoux, background) >= 4.5f, "violet doux sur $background")
+            assertTrue(contrast(PalabreColors.Bois, background) >= 4.5f, "étiquette de bois sur $background")
+            assertTrue(contrast(PalabreColors.Rouge, background) >= 4.5f, "alerte sur $background")
         }
     }
 
     @Test
-    fun `les accents restent lisibles sur les panneaux`() {
-        for (accent in listOf(PalabreColors.Saffron, PalabreColors.Jade, PalabreColors.Rose)) {
-            assertTrue(contrast(accent, PalabreColors.Panel) >= 4.5f, "$accent sur panneau")
-            assertTrue(contrast(accent, PalabreColors.Indigo) >= 4.5f, "$accent sur indigo")
+    fun `la paille se lit sur le bois des plaquettes et des plateaux`() {
+        for (background in listOf(PalabreColors.Bois, PalabreColors.BoisSombre)) {
+            assertTrue(contrast(PalabreColors.PailleClaire, background) >= 4.5f, "paille sur $background")
+            assertTrue(contrast(PalabreColors.PailleDouce, background) >= 4.5f, "paille passée sur $background")
         }
     }
 
     @Test
-    fun `le code du salon et les choix actifs sont lisibles sur fond clair`() {
-        assertTrue(contrast(PalabreColors.Ink, PalabreColors.Cream) >= 7f)
+    fun `le verbe de la bande orange se lit`() {
+        assertTrue(contrast(PalabreColors.BoisSombre, PalabreColors.Orange) >= 4.5f)
     }
 
     @Test
     fun `le compte des graines se lit dans le creux des cases`() {
-        assertTrue(contrast(PalabreColors.Cream, PalabreColors.Pit) >= 7f)
-        assertTrue(contrast(PalabreColors.Seed, PalabreColors.Pit) >= 7f)
+        assertTrue(contrast(PalabreColors.PailleClaire, PalabreColors.Creux) >= 7f)
+        assertTrue(contrast(PalabreColors.Graine, PalabreColors.Creux) >= 7f)
+        assertTrue(contrast(PalabreColors.Orange, PalabreColors.Creux) >= 3f, "case jouable")
+        assertTrue(contrast(PalabreColors.Feuille, PalabreColors.Creux) >= 3f, "case conseillée")
     }
 
     @Test
     fun `les deux camps se distinguent par la clarte seule`() {
-        val light = PalabreColors.PieceLight.luminance()
-        val dark = PalabreColors.PieceDark.luminance()
+        val light = PalabreColors.PionClair.luminance()
+        val dark = PalabreColors.PionSombre.luminance()
         assertTrue(abs(light - dark) >= 0.6f)
-        // Chaque pièce se détache de la case sombre sur laquelle elle est posée.
-        assertTrue(contrast(PalabreColors.PieceLight, PalabreColors.SquareDark) >= 3f)
-        assertTrue(contrast(PalabreColors.Saffron, PalabreColors.PieceDark) >= 4.5f)
-        assertTrue(contrast(PalabreColors.Saffron, PalabreColors.SquareDark) >= 3f)
+        // Le pion clair se détache de la case de bois ; le sombre en est séparé par son liseré de paille.
+        assertTrue(contrast(PalabreColors.PionClair, PalabreColors.CaseSombre) >= 3f)
+        assertTrue(contrast(PalabreColors.PailleDouce, PalabreColors.CaseSombre) >= 3f)
+        assertTrue(contrast(PalabreColors.Orange, PalabreColors.PionSombre) >= 3f)
+        assertTrue(contrast(PalabreColors.Orange, PalabreColors.CaseSombre) >= 3f)
     }
 }

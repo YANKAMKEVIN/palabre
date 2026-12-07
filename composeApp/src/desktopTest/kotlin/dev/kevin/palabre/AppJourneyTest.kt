@@ -3,6 +3,7 @@ package dev.kevin.palabre
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -325,6 +326,41 @@ class AppJourneyTest {
             assertTrue(board.left >= 0f && board.right <= root.width && board.bottom <= root.height, "le damier sort de l'écran : $board")
         }
 
+    @Test
+    fun `telephone couche - les plateaux tiennent dans l'ecran a cote des places`() =
+        runDesktopComposeUiTest(width = SMALL_HEIGHT, height = SMALL_WIDTH, testTimeout = TEST_TIMEOUT) {
+            setContent { TestHost { App() } }
+            waitTag("ecran-accueil")
+            val root = onRoot().fetchSemanticsNode().boundsInRoot
+            assertTouchTargets("accueil couché")
+            tap("jouer")
+            waitTag("ecran-partie")
+            waitUntil(timeoutMillis = TIMEOUT) { playablePit() != null }
+            assertInside("plateau", root)
+            assertInside("joueur-haut", root)
+            assertInside("joueur-bas", root)
+            assertTouchTargets("awalé couché")
+            tap("menu")
+            waitTag("pause")
+            tap("quitter")
+            waitTag("ecran-accueil")
+            tap("jeu-dames")
+            tap("duo")
+            waitTag("ecran-partie")
+            waitUntil(timeoutMillis = TIMEOUT) { (0 until CELLS).any { exists("piece-$it") } }
+            assertInside("plateau", root)
+            assertTouchTargets("dames couché")
+        }
+
+    private fun ComposeUiTest.assertInside(
+        tag: String,
+        root: Rect,
+    ) {
+        val b = onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+        val inside = b.top >= 0f && b.left >= 0f && b.bottom <= root.height + EPSILON && b.right <= root.width + EPSILON
+        assertTrue(inside, "$tag sort de l'écran : $b")
+    }
+
     /** Tout ce qui se touche fait au moins 44 dp de côté (densité 1 : un pixel vaut un dp). */
     private fun ComposeUiTest.assertTouchTargets(screen: String) {
         val small =
@@ -348,6 +384,7 @@ class AppJourneyTest {
         const val SMALL_WIDTH = 360
         const val SMALL_HEIGHT = 740
         const val MIN_TARGET = 44
+        const val EPSILON = 0.5f
         const val PRIMARY_MIN_WIDTH = 240f
         const val PRIMARY_MIN_HEIGHT = 52f
         val PRIMARY_ZONE = 0.6f..0.85f

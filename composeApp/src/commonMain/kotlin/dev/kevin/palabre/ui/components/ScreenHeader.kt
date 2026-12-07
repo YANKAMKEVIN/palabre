@@ -32,7 +32,7 @@ fun ScreenHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
-        RoundIconButton(PalabreIcons.Back, stringResource(Res.string.back), onBack, Modifier.testTag("retour"))
+        IconPlaque(PalabreIcons.Back, stringResource(Res.string.back), onBack, Modifier.testTag("retour"))
         Column {
             Text(title, style = PalabreTheme.type.title, modifier = Modifier.semantics { heading() })
             if (subtitle != null) Text(subtitle, style = PalabreTheme.type.bodySmall)

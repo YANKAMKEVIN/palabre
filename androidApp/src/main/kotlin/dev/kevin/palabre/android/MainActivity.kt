@@ -2,8 +2,10 @@ package dev.kevin.palabre.android
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -17,11 +19,15 @@ import dev.kevin.palabre.presentation.AppConfig
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
 
-/** Coquille Android : écran de démarrage du système, bord à bord, puis le jeu partagé. */
+/** Coquille Android : écran de démarrage du système, bord à bord (icônes sombres sur la natte), puis le jeu partagé. */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
-        enableEdgeToEdge()
+        // La natte de paille est claire : icônes sombres dans les barres du système, même en thème sombre.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+        )
         super.onCreate(savedInstanceState)
         startGame(applicationContext, configFrom(intent))
         setContent { App() }

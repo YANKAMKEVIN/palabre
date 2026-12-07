@@ -2,7 +2,6 @@ package dev.kevin.palabre.ui.board
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -26,11 +25,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
@@ -46,6 +43,7 @@ import dev.kevin.palabre.presentation.board.PitUi
 import dev.kevin.palabre.resources.Res
 import dev.kevin.palabre.resources.pit_description
 import dev.kevin.palabre.resources.state_advised
+import dev.kevin.palabre.ui.natte.bois
 import dev.kevin.palabre.ui.theme.Dimens
 import dev.kevin.palabre.ui.theme.PalabreColors
 import dev.kevin.palabre.ui.theme.PalabreTheme
@@ -59,8 +57,9 @@ import kotlin.math.sqrt
 
 /**
  * Le plateau d'awalé : deux rangées de six cases, celles du joueur de ce téléphone en bas. Le dernier
- * semis se rejoue graine par graine ; une prise fait briller les cases vidées. Les cases jouables
- * sont cerclées de safran, la case conseillée d'un double cercle de jade.
+ * semis se rejoue graine par graine ; une prise fait briller les cases vidées. Le plateau est une pièce
+ * de bois posée sur la natte ; les cases jouables sont cerclées d'orange, la case conseillée d'un double
+ * cercle couleur de feuille.
  */
 @Composable
 fun AwaleBoardView(
@@ -100,10 +99,8 @@ fun AwaleBoardView(
                 .padding(horizontal = Spacing.m)
                 .widthIn(max = Dimens.boardMaxWidth)
                 .fillMaxWidth()
-                .shadow(Spacing.l, shape, clip = false)
-                .clip(shape)
-                .background(Brush.verticalGradient(listOf(PalabreColors.WoodLight, PalabreColors.Wood, PalabreColors.WoodDark)))
-                .border(Dimens.ring, PalabreColors.WoodDark, shape)
+                .bois(shape, elevation = Spacing.l, seed = 4)
+                .border(Dimens.ring, PalabreColors.BoisSombre, shape)
                 // Un toucher à côté d'une case jouable est signalé (secousse), jamais ignoré.
                 .pointerInput(Unit) { detectTapGestures { tap(NO_CELL) } }
                 .padding(Spacing.s)
@@ -152,7 +149,7 @@ private fun Pit(
     ) {
         Text(
             seeds.toString(),
-            style = PalabreTheme.type.heading.copy(color = if (seeds == 0) PalabreColors.CreamFaint else PalabreColors.Cream),
+            style = PalabreTheme.type.heading.copy(color = if (seeds == 0) PalabreColors.PailleDouce else PalabreColors.PailleClaire),
             modifier = Modifier.padding(bottom = Spacing.xs).clearAndSetSemantics { },
         )
     }
@@ -167,7 +164,7 @@ private fun DrawScope.drawPit(
     val inset = size.width * 0.06f
     val radius = (size.width - 2 * inset) * 0.42f
     drawRoundRect(
-        PalabreColors.Pit,
+        PalabreColors.Creux,
         Offset(inset, inset),
         Size(size.width - 2 * inset, size.height - 2 * inset),
         CornerRadius(radius, radius),
@@ -180,24 +177,24 @@ private fun DrawScope.drawPit(
         val a = k * GOLDEN_ANGLE + pit.index
         val d = spread * sqrt((k + 0.5f) / maxOf(shown, 4))
         val p = Offset(center.x + d * cos(a), center.y + d * sin(a))
-        drawCircle(PalabreColors.SeedShade, seed, Offset(p.x, p.y + seed * 0.25f))
-        drawCircle(PalabreColors.Seed, seed, p)
+        drawCircle(PalabreColors.GraineOmbre, seed, Offset(p.x, p.y + seed * 0.25f))
+        drawCircle(PalabreColors.Graine, seed, p)
     }
     val ring = Stroke(size.width * 0.06f)
     val ringSize = Size(size.width - 2 * inset, size.height - 2 * inset)
     val corner = CornerRadius(radius, radius)
-    if (pit.playable) drawRoundRect(PalabreColors.Saffron, Offset(inset, inset), ringSize, corner, style = ring)
+    if (pit.playable) drawRoundRect(PalabreColors.Orange, Offset(inset, inset), ringSize, corner, style = ring)
     if (pit.hinted) {
         val gap = size.width * 0.1f
         drawRoundRect(
-            PalabreColors.Jade,
+            PalabreColors.Feuille,
             Offset(inset + gap, inset + gap),
             Size(ringSize.width - 2 * gap, ringSize.height - 2 * gap),
             CornerRadius(radius * 0.8f, radius * 0.8f),
             style = Stroke(size.width * 0.045f),
         )
     }
-    if (flash > 0f) drawRoundRect(PalabreColors.Cream, Offset(inset, inset), ringSize, corner, alpha = flash * 0.75f)
+    if (flash > 0f) drawRoundRect(PalabreColors.Cauri, Offset(inset, inset), ringSize, corner, alpha = flash * 0.75f)
 }
 
 private const val DONE = Int.MAX_VALUE

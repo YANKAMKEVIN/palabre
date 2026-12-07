@@ -4,15 +4,12 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -24,8 +21,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -47,6 +42,7 @@ import dev.kevin.palabre.resources.board_dames
 import dev.kevin.palabre.resources.dames_piece_at
 import dev.kevin.palabre.resources.dames_target_at
 import dev.kevin.palabre.resources.state_advised
+import dev.kevin.palabre.ui.natte.bois
 import dev.kevin.palabre.ui.theme.Dimens
 import dev.kevin.palabre.ui.theme.PalabreColors
 import dev.kevin.palabre.ui.theme.Spacing
@@ -57,7 +53,7 @@ import kotlin.math.sin
 
 /**
  * Le damier 8 × 8, les pièces du joueur de ce téléphone en bas. Le dernier coup se rejoue : la pièce
- * glisse de case en case et les pièces prises s'effacent. Les pièces jouables sont cerclées de safran,
+ * glisse de case en case et les pièces prises s'effacent. Les pièces jouables sont cerclées d'orange,
  * les cases d'arrivée marquées d'un point : une forme, pas seulement une couleur.
  */
 @Composable
@@ -79,12 +75,9 @@ fun DamesBoardView(
         modifier
             .padding(horizontal = Spacing.xxs)
             .widthIn(max = Dimens.boardMaxWidth)
-            .fillMaxWidth()
+            // Sans largeur imposée : le damier prend le plus grand carré qui tient, debout comme couché.
             .aspectRatio(1f)
-            .shadow(Spacing.l, shape, clip = false)
-            .clip(shape)
-            .background(PalabreColors.WoodDark)
-            .border(FRAME, PalabreColors.WoodDark, shape)
+            .bois(shape, elevation = Spacing.l, seed = 5)
             .padding(FRAME)
             .testTag("plateau"),
     ) {
@@ -155,7 +148,7 @@ private fun DrawScope.drawBoard(
     for (row in 0 until SIDE) {
         for (col in 0 until SIDE) {
             val dark = (row + col) % 2 == 1
-            drawRect(if (dark) PalabreColors.SquareDark else PalabreColors.SquareLight, Offset(col * cell, row * cell), Size(cell, cell))
+            drawRect(if (dark) PalabreColors.CaseSombre else PalabreColors.CaseClaire, Offset(col * cell, row * cell), Size(cell, cell))
         }
     }
     val moving = progress < 1f && board.path.size > 1
@@ -163,7 +156,7 @@ private fun DrawScope.drawBoard(
     if (board.path.size > 1) {
         for (i in listOf(board.path.first(), board.path.last())) {
             val c = center(i, board.perspective)
-            drawRect(PalabreColors.Saffron, Offset(c.x - cell / 2, c.y - cell / 2), Size(cell, cell), alpha = TRACE_ALPHA)
+            drawRect(PalabreColors.Orange, Offset(c.x - cell / 2, c.y - cell / 2), Size(cell, cell), alpha = TRACE_ALPHA)
         }
     }
     board.cells.forEach { c -> drawMarks(c, board.perspective, cell) }
@@ -201,13 +194,13 @@ private fun DrawScope.drawMarks(
     val topLeft = Offset(at.x - cell / 2 + inset, at.y - cell / 2 + inset)
     val box = Size(cell - 2 * inset, cell - 2 * inset)
     val corner = CornerRadius(cell * 0.16f, cell * 0.16f)
-    if (c.hinted) drawRoundRect(PalabreColors.Jade, topLeft, box, corner, style = Stroke(cell * 0.09f))
+    if (c.hinted) drawRoundRect(PalabreColors.Feuille, topLeft, box, corner, style = Stroke(cell * 0.09f))
     if (c.selectable || c.selected) {
-        drawRoundRect(PalabreColors.Saffron, topLeft, box, corner, style = Stroke(cell * if (c.selected) 0.1f else 0.055f))
+        drawRoundRect(PalabreColors.Orange, topLeft, box, corner, style = Stroke(cell * if (c.selected) 0.1f else 0.055f))
     }
     if (c.target) {
-        drawCircle(PalabreColors.Saffron, cell * 0.17f, at)
-        drawCircle(PalabreColors.Ink, cell * 0.17f, at, style = Stroke(cell * 0.035f))
+        drawCircle(PalabreColors.Orange, cell * 0.17f, at)
+        drawCircle(PalabreColors.VioletNuit, cell * 0.17f, at, style = Stroke(cell * 0.035f))
     }
 }
 
@@ -224,14 +217,16 @@ private fun DrawScope.drawPiece(
     if (piece == DamesState.EMPTY || alpha <= 0f) return
     val light = piece > 0
     val king = piece == DamesState.KING_0 || piece == DamesState.KING_1
-    val body = if (light) PalabreColors.PieceLight else PalabreColors.PieceDark
-    val shade = if (light) PalabreColors.PieceLightShade else PalabreColors.PieceDarkShade
-    val mark = if (light) PalabreColors.OrangeDeep else PalabreColors.Saffron
+    val body = if (light) PalabreColors.PionClair else PalabreColors.PionSombre
+    val shade = if (light) PalabreColors.PionClairOmbre else PalabreColors.PionSombreOmbre
+    val mark = if (light) PalabreColors.OrangeBrule else PalabreColors.Orange
     val thickness = radius * if (king) 0.3f else 0.16f
-    drawCircle(PalabreColors.Ink, radius, Offset(center.x, center.y + thickness * 1.5f), alpha = alpha * 0.35f)
+    drawCircle(PalabreColors.VioletNuit, radius, Offset(center.x, center.y + thickness * 1.5f), alpha = alpha * 0.35f)
     drawCircle(shade, radius, Offset(center.x, center.y + thickness * 0.5f), alpha = alpha)
     val top = Offset(center.x, center.y - thickness * 0.5f)
     drawCircle(body, radius, top, alpha = alpha)
+    // Un liseré de paille détache le pion violet de la case de bois sur laquelle il est posé.
+    if (!light) drawCircle(PalabreColors.PailleDouce, radius, top, alpha = alpha, style = Stroke(radius * RIM))
     drawCircle(if (light) shade else mark, radius * 0.7f, top, alpha = alpha, style = Stroke(radius * 0.09f))
     if (king) {
         drawPath(star(top, radius * 0.48f), mark, alpha = alpha)
@@ -264,4 +259,5 @@ private const val LIFT = 0.18f
 private const val MOVING_SCALE = 1.08f
 private const val TRACE_ALPHA = 0.28f
 private const val STAR_POINTS = 5
+private const val RIM = 0.07f
 private val FRAME = 2.dp

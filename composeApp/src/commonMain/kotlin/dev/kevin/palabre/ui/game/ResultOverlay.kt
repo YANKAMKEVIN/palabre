@@ -6,7 +6,6 @@ import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,7 +27,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
@@ -55,6 +52,9 @@ import dev.kevin.palabre.resources.result_streak
 import dev.kevin.palabre.resources.result_win_titles
 import dev.kevin.palabre.ui.components.AppButton
 import dev.kevin.palabre.ui.components.ButtonStyle
+import dev.kevin.palabre.ui.natte.CauriIcone
+import dev.kevin.palabre.ui.natte.PlateauDeBois
+import dev.kevin.palabre.ui.natte.PluieDeCauris
 import dev.kevin.palabre.ui.text.levelName
 import dev.kevin.palabre.ui.text.reasonText
 import dev.kevin.palabre.ui.theme.Dimens
@@ -97,43 +97,29 @@ fun ResultOverlay(
     Box(
         modifier
             .fillMaxSize()
-            .background(PalabreColors.Scrim)
+            .background(PalabreColors.Voile)
             // Bloque les touchers vers le plateau sans fusionner la sémantique (lecteur d'écran, tests).
             .pointerInput(Unit) { detectTapGestures { } }
             .testTag("resultat"),
         contentAlignment = Alignment.Center,
     ) {
-        if (result.verdict == MatchVerdict.WIN) Confetti(Modifier.fillMaxSize())
-        val shape = RoundedCornerShape(Dimens.dialogRadius)
-        Column(
-            modifier =
-                Modifier
-                    .safeDrawingPadding()
-                    .padding(Spacing.l)
-                    .widthIn(max = Dimens.menuMaxWidth)
-                    .graphicsLayer {
-                        alpha = appear.value.coerceIn(0f, 1f)
-                        scaleX = 0.9f + 0.1f * appear.value
-                        scaleY = 0.9f + 0.1f * appear.value
-                    }.background(Brush.verticalGradient(listOf(PalabreColors.IndigoLight, PalabreColors.Indigo)), shape)
-                    .border(Dimens.border, PalabreColors.PanelLine, shape)
-                    .verticalScroll(rememberScrollState())
-                    .padding(Spacing.xl),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(Spacing.m),
+        if (result.verdict == MatchVerdict.WIN) PluieDeCauris(Modifier.fillMaxSize())
+        PlateauDeBois(
+            Modifier
+                .safeDrawingPadding()
+                .padding(Spacing.l)
+                .widthIn(max = Dimens.menuMaxWidth)
+                .graphicsLayer {
+                    alpha = appear.value.coerceIn(0f, 1f)
+                    scaleX = 0.9f + 0.1f * appear.value
+                    scaleY = 0.9f + 0.1f * appear.value
+                }.verticalScroll(rememberScrollState()),
         ) {
             Text(
                 title(result, context),
                 style =
                     PalabreTheme.type.title.copy(
-                        color =
-                            if (result.verdict ==
-                                MatchVerdict.WIN
-                            ) {
-                                PalabreColors.Saffron
-                            } else {
-                                PalabreColors.Cream
-                            },
+                        color = if (result.verdict == MatchVerdict.WIN) PalabreColors.Bois else PalabreColors.Violet,
                     ),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.semantics { heading() }.testTag("verdict"),
@@ -165,7 +151,7 @@ private fun title(
     return titles.getOrNull(result.title.mod(maxOf(1, titles.size))).orEmpty()
 }
 
-/** Les deux scores défilent de 0 à leur valeur. */
+/** Les deux scores, comptés en cauris : ils défilent de 0 à leur valeur. */
 @Composable
 private fun Scores(
     result: ResultUi,
@@ -175,11 +161,14 @@ private fun Scores(
     LaunchedEffect(Unit) { target = true }
     Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xl), verticalAlignment = Alignment.CenterVertically) {
         listOf(context.bottomName to result.bottomScore, context.topName to result.topScore).forEachIndexed { i, (name, score) ->
-            if (i > 0) Text("·", style = PalabreTheme.type.number.copy(color = PalabreColors.CreamFaint))
+            if (i > 0) Text("·", style = PalabreTheme.type.number.copy(color = PalabreColors.VioletDoux))
             val shown by animateIntAsState(if (target) score else 0, tween(COUNT_MS))
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(shown.toString(), style = PalabreTheme.type.number, modifier = Modifier.testTag("score-$i"))
-                Text(name, style = PalabreTheme.type.bodySmall)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    CauriIcone(size = Dimens.cauriScore, degrees = if (i == 0) -28f else 24f)
+                    Text(shown.toString(), style = PalabreTheme.type.number, modifier = Modifier.testTag("score-$i"))
+                }
+                Text(name, style = PalabreTheme.type.bodySmall, textAlign = TextAlign.Center)
             }
         }
     }

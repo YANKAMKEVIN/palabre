@@ -72,7 +72,7 @@ fun LobbyScreenContent(
         (state.error ?: unavailable)?.let {
             Text(
                 onlineErrorText(it),
-                style = PalabreTheme.type.body.copy(color = PalabreColors.Rose),
+                style = PalabreTheme.type.body.copy(color = PalabreColors.Rouge),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.testTag("erreur"),
             )

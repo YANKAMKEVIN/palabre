@@ -75,7 +75,7 @@ fun <B> StatusBanner(
         if (detail != null) {
             Text(
                 detail,
-                style = PalabreTheme.type.bodySmall.copy(color = if (warning) PalabreColors.Rose else PalabreColors.Cream),
+                style = PalabreTheme.type.bodySmall.copy(color = if (warning) PalabreColors.Rouge else PalabreColors.Violet),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.testTag("conseil-texte"),
             )

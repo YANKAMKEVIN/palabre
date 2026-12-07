@@ -2,7 +2,6 @@ package dev.kevin.palabre.ui.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,24 +9,32 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import dev.kevin.palabre.ui.natte.carreDeNatte
 import dev.kevin.palabre.ui.theme.Dimens
 import dev.kevin.palabre.ui.theme.PalabreColors
 import dev.kevin.palabre.ui.theme.PalabreTheme
 import dev.kevin.palabre.ui.theme.Spacing
 
-/** Choix exclusif en pilule (niveau de l'adversaire). Le choix actif est plein et clair, pas seulement coloré. */
+/**
+ * Choix exclusif (niveau de l'adversaire) : une bande de natte cousue, partagée en cases. La case choisie
+ * est teinte à l'orange et soulignée d'un galon violet : une forme, pas seulement une couleur.
+ */
 @Composable
 fun <T> Segmented(
     options: List<Pair<String, T>>,
@@ -41,23 +48,23 @@ fun <T> Segmented(
         modifier =
             modifier
                 .fillMaxWidth()
-                .clip(CircleShape)
-                .background(PalabreColors.Night.copy(alpha = TRACK_ALPHA))
-                .border(Dimens.border, PalabreColors.PanelLine, CircleShape)
-                .padding(Spacing.xs)
+                .carreDeNatte(corner = CORNER, fill = PalabreColors.PailleOmbre)
+                .padding(Spacing.xs + Spacing.xxs)
                 .selectableGroup(),
     ) {
         options.forEachIndexed { i, (label, value) ->
             val on = value == selected
-            val bg by animateColorAsState(if (on) PalabreColors.Cream else Color.Transparent)
+            val bg by animateColorAsState(if (on) PalabreColors.Orange else Color.Transparent)
             Box(
                 modifier =
                     Modifier
                         .weight(1f)
                         .heightIn(min = Dimens.touch)
-                        .clip(CircleShape)
+                        .clip(RoundedCornerShape(CELL_CORNER))
                         .background(bg)
-                        .selectable(selected = on, role = Role.RadioButton) {
+                        .drawBehind {
+                            if (on) drawRect(PalabreColors.Violet, Offset(0f, size.height - GALON.toPx()), Size(size.width, GALON.toPx()))
+                        }.selectable(selected = on, role = Role.RadioButton) {
                             if (!on) {
                                 feedback()
                                 onSelect(value)
@@ -67,7 +74,7 @@ fun <T> Segmented(
             ) {
                 Text(
                     label,
-                    style = PalabreTheme.type.label.copy(color = if (on) PalabreColors.Ink else PalabreColors.CreamDim),
+                    style = PalabreTheme.type.label.copy(color = if (on) PalabreColors.BoisSombre else PalabreColors.Violet),
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -77,4 +84,6 @@ fun <T> Segmented(
     }
 }
 
-private const val TRACK_ALPHA = 0.6f
+private val CORNER = 8.dp
+private val CELL_CORNER = 5.dp
+private val GALON = 4.dp

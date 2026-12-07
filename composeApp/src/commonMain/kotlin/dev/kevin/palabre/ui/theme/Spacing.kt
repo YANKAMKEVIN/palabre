@@ -35,4 +35,6 @@ object Dimens {
     val chipRadius = 14.dp
     val gameCardHeight = 132.dp
     val codeLetter = 44.dp
+    val cauriScore = 30.dp
+    val cauriHud = 20.dp
 }

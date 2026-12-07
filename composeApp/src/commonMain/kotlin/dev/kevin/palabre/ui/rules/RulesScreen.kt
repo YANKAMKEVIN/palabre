@@ -15,6 +15,7 @@ import dev.kevin.palabre.resources.rules_dames_subtitle
 import dev.kevin.palabre.resources.rules_title
 import dev.kevin.palabre.ui.components.MenuScaffold
 import dev.kevin.palabre.ui.components.Panel
+import dev.kevin.palabre.ui.theme.PalabreColors
 import dev.kevin.palabre.ui.theme.PalabreTheme
 import dev.kevin.palabre.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringArrayResource
@@ -39,7 +40,7 @@ fun RulesScreen(
         rules.forEachIndexed { i, rule ->
             Panel(Modifier.fillMaxWidth()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                    Text((i + 1).toString(), style = PalabreTheme.type.number)
+                    Text((i + 1).toString(), style = PalabreTheme.type.number.copy(color = PalabreColors.Bois))
                     Text(rule, style = PalabreTheme.type.body, modifier = Modifier.weight(1f))
                 }
             }
