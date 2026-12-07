@@ -25,6 +25,15 @@ Dernière version : <https://github.com/YANKAMKEVIN/palabre/releases/latest/down
 Un jeu s'ajoute en trois pièces : ses règles (`BoardGame`), la traduction de son plateau en gestes
 (`BoardAdapter`) et le dessin du plateau. Tout le reste (tours, adversaire, pause, fin, en ligne, sauvegarde) est commun.
 
+## Identité visuelle : « Natte tressée et cauris »
+
+Tous les jeux se jouent sur une même natte de paille tressée en chevrons, bordée d'une bande violette cousue,
+à l'ombre de l'arbre à palabre (le feuillage bouge doucement ; immobile si le système demande moins
+d'animations). Les jeux sont des plateaux de bois posés dessus, les scores se comptent en cauris, le bouton
+principal est une bande de natte teinte à l'orange (« S’asseoir »), les autres des plaquettes de bois.
+Couleurs : `core/.../style/NattePalette.kt` (contrastes testés) ; dessin : `composeApp/.../ui/natte/` ;
+titre en Baloo Bhai 2 (`composeResources/font`, licence OFL dans `composeApp/licences/`).
+
 ## Commandes
 
 ```bash
