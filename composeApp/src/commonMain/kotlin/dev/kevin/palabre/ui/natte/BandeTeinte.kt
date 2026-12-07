@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.unit.dp
 import dev.kevin.palabre.ui.theme.PalabreColors
 
@@ -45,13 +46,15 @@ fun Modifier.bandeTeinte(): Modifier =
             drawRect(PalabreColors.BoisSombre, Offset(band.left + drop, band.top + drop), band.size, alpha = SHADOW_ALPHA)
             drawPath(threads, PalabreColors.OrangeBrule, style = threadStroke)
             drawRect(PalabreColors.Orange, band.topLeft, band.size)
-            drawTissage(
-                tissage,
-                PalabreColors.Orange,
-                PalabreColors.OrangeBrule.copy(alpha = SHADE_ALPHA),
-                PalabreColors.OrangeBrule.copy(alpha = WEFT_ALPHA),
-                weft,
-            )
+            clipRect(weave.left, weave.top, weave.right, weave.bottom) {
+                drawTissage(
+                    tissage,
+                    PalabreColors.Orange,
+                    PalabreColors.OrangeBrule.copy(alpha = SHADE_ALPHA),
+                    PalabreColors.OrangeBrule.copy(alpha = WEFT_ALPHA),
+                    weft,
+                )
+            }
             drawGalon(top, galon, stitch)
             drawGalon(bottom, galon, stitch)
             drawRect(PalabreColors.PailleClaire, Offset(band.left, top.bottom), Size(band.width, HIGHLIGHT), alpha = HIGHLIGHT_ALPHA)

@@ -94,7 +94,6 @@ fun HomeScreenContent(
                         Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
                         verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
                     ) {
-                        TopRow(state.streakDays, onSettings = { onEvent(HomeEvent.SettingsClicked) })
                         Header()
                         Games(state, onEvent)
                     }
@@ -103,6 +102,7 @@ fun HomeScreenContent(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
                     ) {
+                        TopRow(state.streakDays, onSettings = { onEvent(HomeEvent.SettingsClicked) })
                         Level(state, onEvent)
                         Actions(state, onEvent)
                     }

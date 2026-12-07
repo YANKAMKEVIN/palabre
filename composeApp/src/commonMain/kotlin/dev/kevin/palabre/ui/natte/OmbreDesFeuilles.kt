@@ -77,4 +77,4 @@ private const val STEP_Y = 0.4142f
 private const val SEED_Y = 0.07f
 private const val STEP_R = 0.2718f
 private const val REACH = 0.95f
-private const val SHADOW_ALPHA = 0.075f
+private const val SHADOW_ALPHA = 0.05f

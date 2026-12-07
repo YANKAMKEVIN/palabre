@@ -2,7 +2,9 @@ package dev.kevin.palabre.ui.game
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -19,6 +21,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import dev.kevin.palabre.resources.Res
 import dev.kevin.palabre.resources.pause_quit
 import dev.kevin.palabre.resources.pause_quit_saved
@@ -49,7 +52,7 @@ fun PauseOverlay(
     onQuit: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Box(
+    BoxWithConstraints(
         modifier
             .fillMaxSize()
             .background(PalabreColors.Voile)
@@ -57,11 +60,13 @@ fun PauseOverlay(
             .testTag("pause"),
         contentAlignment = Alignment.Center,
     ) {
+        // Téléphone couché : recommencer et les règles côte à côte, pour que le plateau tienne en hauteur.
+        val compact = maxHeight < COMPACT_HEIGHT
         PlateauDeBois(
             Modifier
                 .safeDrawingPadding()
-                .padding(Spacing.xl)
-                .widthIn(max = Dimens.menuMaxWidth)
+                .padding(if (compact) Spacing.s else Spacing.xl)
+                .widthIn(max = if (compact) COMPACT_WIDTH else Dimens.menuMaxWidth)
                 // Un toucher sur le plateau lui-même ne ferme pas la pause.
                 .pointerInput(Unit) { detectTapGestures { } }
                 .verticalScroll(rememberScrollState()),
@@ -69,8 +74,16 @@ fun PauseOverlay(
             Text(stringResource(Res.string.pause_title), style = PalabreTheme.type.title, modifier = Modifier.semantics { heading() })
             val w = Modifier.fillMaxWidth()
             AppButton(stringResource(Res.string.pause_resume), onResume, w.testTag("continuer"), ButtonStyle.PRIMARY)
-            if (canRestart) AppButton(stringResource(Res.string.pause_restart), onRestart, w.testTag("recommencer"))
-            AppButton(stringResource(Res.string.pause_rules), onRules, w.testTag("regles-partie"))
+            if (compact) {
+                Row(w, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    val half = Modifier.weight(1f)
+                    if (canRestart) AppButton(stringResource(Res.string.pause_restart), onRestart, half.testTag("recommencer"))
+                    AppButton(stringResource(Res.string.pause_rules), onRules, half.testTag("regles-partie"))
+                }
+            } else {
+                if (canRestart) AppButton(stringResource(Res.string.pause_restart), onRestart, w.testTag("recommencer"))
+                AppButton(stringResource(Res.string.pause_rules), onRules, w.testTag("regles-partie"))
+            }
             AppButton(stringResource(Res.string.pause_quit), onQuit, w.testTag("quitter"), ButtonStyle.GHOST)
             if (isSavedOnQuit) {
                 Text(stringResource(Res.string.pause_quit_saved), style = PalabreTheme.type.caption, textAlign = TextAlign.Center)
@@ -78,3 +91,6 @@ fun PauseOverlay(
         }
     }
 }
+
+private val COMPACT_HEIGHT = 520.dp
+private val COMPACT_WIDTH = 480.dp

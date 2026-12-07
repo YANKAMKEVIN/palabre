@@ -75,6 +75,7 @@ fun PlayerCard(
                 drawCircle(PalabreColors.PionClairOmbre, r, c)
                 drawCircle(PalabreColors.PionClair, r * 0.9f, Offset(c.x, c.y - r * 0.06f))
                 drawCircle(PalabreColors.PionClairOmbre, r * 0.55f, c, style = Stroke(r * 0.1f))
+                drawCircle(PalabreColors.VioletDoux, r * 0.96f, c, style = Stroke(r * 0.08f))
             } else {
                 drawCircle(PalabreColors.PionSombreOmbre, r, c)
                 drawCircle(PalabreColors.PionSombre, r * 0.9f, Offset(c.x, c.y - r * 0.06f))

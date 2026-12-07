@@ -73,7 +73,7 @@ fun <B> MatchScreenContent(
                 // Couché : les deux places et le bandeau à gauche, le plateau à droite, aussi grand que possible.
                 Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                     Column(
-                        Modifier.widthIn(max = SIDE_MAX).fillMaxWidth(SIDE_FRACTION).fillMaxHeight(),
+                        Modifier.fillMaxWidth(SIDE_FRACTION).widthIn(max = SIDE_MAX).fillMaxHeight(),
                         verticalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterVertically),
                     ) {
                         TopSeat(state, onEvent)

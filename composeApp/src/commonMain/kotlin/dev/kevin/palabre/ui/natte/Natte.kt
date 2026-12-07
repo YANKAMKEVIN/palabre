@@ -46,7 +46,7 @@ fun Natte(
                         tissage,
                         PalabreColors.PailleClaire,
                         PalabreColors.PailleOmbre.copy(alpha = SHADE_ALPHA),
-                        PalabreColors.Trame,
+                        PalabreColors.Trame.copy(alpha = WEFT_ALPHA),
                         weft,
                     )
                     drawRect(PalabreColors.Violet, borderRect.topLeft, borderRect.size, style = border)
@@ -68,4 +68,5 @@ private val WEFT = 0.8.dp
 private val STITCH = 5.dp
 private val STITCH_WIDTH = 1.6.dp
 private const val INNER_ALPHA = 0.35f
-private const val SHADE_ALPHA = 0.8f
+private const val SHADE_ALPHA = 0.5f
+private const val WEFT_ALPHA = 0.3f
