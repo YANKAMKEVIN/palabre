@@ -217,16 +217,16 @@ private fun HomeLandscape(
 /** Le nom du recueil, très gras et calé à gauche, sa devise, et l'arbre à palabre en emblème. */
 @Composable
 private fun Header() {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Text(
                 stringResource(Res.string.app_name),
                 style = PalabreTheme.type.display,
-                modifier = Modifier.semantics { heading() },
+                modifier = Modifier.weight(1f, fill = false).semantics { heading() },
             )
-            Text(stringResource(Res.string.tagline), style = PalabreTheme.type.body.copy(color = PalabreColors.Brun))
+            Image(painterResource(Res.drawable.embleme), contentDescription = null, modifier = Modifier.size(Dimens.emblem))
         }
-        Image(painterResource(Res.drawable.embleme), contentDescription = null, modifier = Modifier.size(Dimens.emblem))
+        Text(stringResource(Res.string.tagline), style = PalabreTheme.type.body.copy(color = PalabreColors.Brun))
     }
 }
 

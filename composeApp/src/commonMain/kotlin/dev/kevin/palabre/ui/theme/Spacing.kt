@@ -23,7 +23,7 @@ object Dimens {
     val iconButton = 48.dp
     val icon = 22.dp
     val avatar = 30.dp
-    val emblem = 76.dp
+    val emblem = 60.dp
     val contentMaxWidth = 560.dp
     val homeMaxWidth = 980.dp
     val menuMaxWidth = 360.dp

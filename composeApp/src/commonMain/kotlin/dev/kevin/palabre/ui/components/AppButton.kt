@@ -76,8 +76,8 @@ fun AppButton(
                     minWidth = if (primary) Dimens.primaryMinWidth else Dimens.touch,
                     minHeight = if (primary) Dimens.primaryHeight else Dimens.buttonHeight,
                 ).padding(
-                    start = if (primary) Spacing.xxl - Spacing.xs else Spacing.l,
-                    end = if (primary) Spacing.xl else Spacing.l,
+                    start = padStart(style),
+                    end = if (primary) Spacing.xl else padStart(style),
                     top = Spacing.s,
                     bottom = Spacing.s,
                 ),
@@ -99,6 +99,14 @@ fun AppButton(
         }
     }
 }
+
+/** Le pan safran laisse la place de ses encoches ; un lien reste presque collé au texte qu'il suit. */
+private fun padStart(style: ButtonStyle) =
+    when (style) {
+        ButtonStyle.PRIMARY -> Spacing.xxl - Spacing.xs
+        ButtonStyle.NORMAL -> Spacing.l
+        ButtonStyle.GHOST -> Spacing.xs
+    }
 
 private val PAN = PanDePagneShape()
 private const val PRESSED_SCALE = 0.96f

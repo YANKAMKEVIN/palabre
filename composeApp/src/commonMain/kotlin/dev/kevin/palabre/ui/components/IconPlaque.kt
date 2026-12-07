@@ -55,15 +55,20 @@ fun IconPlaque(
                 .graphicsLayer {
                     scaleX = scale
                     scaleY = scale
-                }.alpha(if (enabled) 1f else DISABLED_ALPHA)
-                .then(surface)
+                }.then(surface)
                 .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button) {
                     feedback()
                     onClick()
                 },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = contentDescription, tint = tint, modifier = Modifier.size(Dimens.icon))
+        // Désactivé : seule l'icône pâlit, le carré reste opaque sur le pagne.
+        Icon(
+            icon,
+            contentDescription = contentDescription,
+            tint = tint,
+            modifier = Modifier.size(Dimens.icon).alpha(if (enabled) 1f else DISABLED_ALPHA),
+        )
     }
 }
 
