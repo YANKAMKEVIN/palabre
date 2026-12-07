@@ -31,7 +31,7 @@ object PalabreIcons {
         paths.forEach {
             b.addPath(
                 pathData = addPathNodes(it),
-                stroke = SolidColor(PalabreColors.Cream),
+                stroke = SolidColor(PalabreColors.PailleClaire),
                 strokeLineWidth = 2f,
                 strokeLineCap = StrokeCap.Round,
                 strokeLineJoin = StrokeJoin.Round,

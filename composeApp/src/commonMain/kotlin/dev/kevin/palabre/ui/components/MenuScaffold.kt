@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
+import dev.kevin.palabre.ui.natte.Natte
 import dev.kevin.palabre.ui.theme.Dimens
 import dev.kevin.palabre.ui.theme.Spacing
 
@@ -34,7 +35,7 @@ fun MenuScaffold(
 ) {
     val enter = remember { Animatable(0f) }
     LaunchedEffect(Unit) { enter.animateTo(1f, tween(ENTER_MS)) }
-    ScreenBackground(modifier.testTag(tag)) {
+    Natte(modifier.testTag(tag)) {
         Column(
             modifier =
                 Modifier

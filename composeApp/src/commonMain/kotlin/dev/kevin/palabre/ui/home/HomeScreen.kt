@@ -1,13 +1,12 @@
 package dev.kevin.palabre.ui.home
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -16,17 +15,16 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.kevin.palabre.domain.ai.AiLevels
 import dev.kevin.palabre.domain.game.GameId
@@ -40,6 +38,7 @@ import dev.kevin.palabre.resources.home_duo
 import dev.kevin.palabre.resources.home_new_game
 import dev.kevin.palabre.resources.home_online
 import dev.kevin.palabre.resources.home_opponent
+import dev.kevin.palabre.resources.home_pick
 import dev.kevin.palabre.resources.home_play
 import dev.kevin.palabre.resources.home_resume
 import dev.kevin.palabre.resources.home_rules
@@ -53,13 +52,14 @@ import dev.kevin.palabre.resources.tagline
 import dev.kevin.palabre.ui.components.AppButton
 import dev.kevin.palabre.ui.components.ButtonStyle
 import dev.kevin.palabre.ui.components.ConfirmOverlay
+import dev.kevin.palabre.ui.components.IconPlaque
 import dev.kevin.palabre.ui.components.PalabreIcons
-import dev.kevin.palabre.ui.components.RoundIconButton
-import dev.kevin.palabre.ui.components.ScreenBackground
 import dev.kevin.palabre.ui.components.Segmented
+import dev.kevin.palabre.ui.natte.CauriIcone
+import dev.kevin.palabre.ui.natte.Natte
+import dev.kevin.palabre.ui.natte.carreDeNatte
 import dev.kevin.palabre.ui.text.levelName
 import dev.kevin.palabre.ui.theme.Dimens
-import dev.kevin.palabre.ui.theme.PalabreColors
 import dev.kevin.palabre.ui.theme.PalabreTheme
 import dev.kevin.palabre.ui.theme.Spacing
 import dev.kevin.palabre.viewmodel.HomeViewModel
@@ -76,8 +76,9 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
 }
 
 /**
- * L'accueil tient sur un écran : on choisit un jeu, et un seul gros bouton safran, sous le pouce,
- * lance la partie (ou reprend celle en cours). Tout le reste est secondaire et plus discret.
+ * L'accueil est la natte posée à l'ombre de l'arbre à palabre : on choisit un plateau, et une seule bande
+ * teinte à l'orange, sous le pouce, invite à s'asseoir (ou à reprendre place). Tout le reste est en bois
+ * ou simplement cousu, plus discret. Couché, le choix est à gauche et les actions à droite.
  */
 @Composable
 fun HomeScreenContent(
@@ -85,53 +86,46 @@ fun HomeScreenContent(
     onEvent: (HomeEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    ScreenBackground(modifier.testTag("ecran-accueil")) {
-        Column(
-            modifier = Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = Spacing.l, vertical = Spacing.m),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            TopRow(state.streakDays, onSettings = { onEvent(HomeEvent.SettingsClicked) })
-            Column(
-                modifier =
-                    Modifier
-                        .weight(1f)
-                        .widthIn(max = Dimens.contentMaxWidth)
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
-            ) {
-                Image(painterResource(Res.drawable.embleme), contentDescription = null, modifier = Modifier.size(Dimens.emblem))
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(
-                        stringResource(Res.string.app_name),
-                        style = PalabreTheme.type.display,
-                        modifier = Modifier.semantics { heading() },
-                    )
-                    Text(stringResource(Res.string.tagline), style = PalabreTheme.type.bodySmall, textAlign = TextAlign.Center)
-                }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                    state.games.forEach { card ->
-                        GameCard(
-                            card,
-                            onClick = { onEvent(HomeEvent.GameSelected(card.game)) },
-                            modifier = Modifier.weight(1f).testTag("jeu-${card.game.code}"),
-                        )
+    Natte(modifier.testTag("ecran-accueil")) {
+        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = Spacing.l, vertical = Spacing.m)) {
+            if (maxWidth > maxHeight * LANDSCAPE_RATIO) {
+                Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+                    Column(
+                        Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
+                    ) {
+                        TopRow(state.streakDays, onSettings = { onEvent(HomeEvent.SettingsClicked) })
+                        Header()
+                        Games(state, onEvent)
+                    }
+                    Column(
+                        Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
+                    ) {
+                        Level(state, onEvent)
+                        Actions(state, onEvent)
                     }
                 }
-                if (!state.canResume) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                        Text(stringResource(Res.string.home_opponent), style = PalabreTheme.type.label)
-                        Segmented(
-                            options = (1..AiLevels.COUNT).map { levelName(it) to it },
-                            selected = state.level,
-                            onSelect = { onEvent(HomeEvent.LevelSelected(it)) },
-                            tagPrefix = "niveau",
-                        )
+            } else {
+                Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    TopRow(state.streakDays, onSettings = { onEvent(HomeEvent.SettingsClicked) })
+                    Column(
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .widthIn(max = Dimens.contentMaxWidth)
+                                .fillMaxWidth()
+                                .verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.l, Alignment.CenterVertically),
+                    ) {
+                        Header()
+                        Games(state, onEvent)
+                        Level(state, onEvent)
                     }
+                    Actions(state, onEvent)
                 }
             }
-            Actions(state, onEvent)
         }
         if (state.isConfirmingReplace) {
             ConfirmOverlay(
@@ -147,7 +141,65 @@ fun HomeScreenContent(
     }
 }
 
-/** La série de jours en cours (si elle vit) et les réglages. */
+/** Le nom du recueil, calé à gauche, et l'arbre à palabre qui fait de l'ombre sur la natte. */
+@Composable
+private fun Header() {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(Res.string.app_name),
+                style = PalabreTheme.type.display,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(stringResource(Res.string.tagline), style = PalabreTheme.type.bodySmall)
+        }
+        Image(
+            painterResource(Res.drawable.embleme),
+            contentDescription = null,
+            modifier = Modifier.size(Dimens.emblem).rotate(EMBLEM_TILT),
+        )
+    }
+}
+
+/** Les plateaux posés sur la natte : on en prend un. */
+@Composable
+private fun Games(
+    state: HomeUiState,
+    onEvent: (HomeEvent) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Text(stringResource(Res.string.home_pick), style = PalabreTheme.type.label)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            state.games.forEach { card ->
+                GameCard(
+                    card,
+                    onClick = { onEvent(HomeEvent.GameSelected(card.game)) },
+                    modifier = Modifier.weight(1f).testTag("jeu-${card.game.code}"),
+                )
+            }
+        }
+    }
+}
+
+/** La force du téléphone (sans partie à reprendre). */
+@Composable
+private fun Level(
+    state: HomeUiState,
+    onEvent: (HomeEvent) -> Unit,
+) {
+    if (state.canResume) return
+    Column(Modifier.widthIn(max = Dimens.contentMaxWidth), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Text(stringResource(Res.string.home_opponent), style = PalabreTheme.type.label)
+        Segmented(
+            options = (1..AiLevels.COUNT).map { levelName(it) to it },
+            selected = state.level,
+            onSelect = { onEvent(HomeEvent.LevelSelected(it)) },
+            tagPrefix = "niveau",
+        )
+    }
+}
+
+/** La série de jours en cours (un cordon de cauris, si elle vit) et les réglages. */
 @Composable
 private fun TopRow(
     streakDays: Int,
@@ -155,22 +207,24 @@ private fun TopRow(
 ) {
     Row(Modifier.fillMaxWidth().heightIn(min = Dimens.iconButton), verticalAlignment = Alignment.CenterVertically) {
         if (streakDays > 0) {
-            Box(
+            Row(
                 Modifier
-                    .background(PalabreColors.Panel, CircleShape)
-                    .border(Dimens.border, PalabreColors.PanelLine, CircleShape)
+                    .carreDeNatte()
                     .padding(horizontal = Spacing.m, vertical = Spacing.s)
                     .testTag("serie"),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
             ) {
+                CauriIcone(size = Dimens.cauriHud)
                 Text(pluralStringResource(Res.plurals.home_streak, streakDays, streakDays), style = PalabreTheme.type.label)
             }
         }
         Spacer(Modifier.weight(1f))
-        RoundIconButton(PalabreIcons.Settings, stringResource(Res.string.home_settings), onSettings, Modifier.testTag("reglages"))
+        IconPlaque(PalabreIcons.Settings, stringResource(Res.string.home_settings), onSettings, Modifier.testTag("reglages"))
     }
 }
 
-/** Le bouton principal, puis les autres façons de jouer. */
+/** La bande principale, puis les autres façons de jouer. */
 @Composable
 private fun Actions(
     state: HomeUiState,
@@ -231,3 +285,6 @@ private fun HomeScreenPreview() {
         )
     }
 }
+
+private const val LANDSCAPE_RATIO = 1.25f
+private const val EMBLEM_TILT = 6f

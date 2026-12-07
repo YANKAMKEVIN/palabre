@@ -9,13 +9,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import dev.kevin.palabre.resources.Res
-import dev.kevin.palabre.resources.baloo_extrabold
+import dev.kevin.palabre.resources.baloo_bhai2_extrabold
 import dev.kevin.palabre.resources.nunito_bold
 import dev.kevin.palabre.resources.nunito_extrabold
 import dev.kevin.palabre.resources.nunito_regular
 import org.jetbrains.compose.resources.Font
 
-/** Typographie : Baloo 2 (titres ronds et francs) et Nunito (texte, chiffres), embarquées. */
+/**
+ * Typographie : Baloo Bhai 2 (titres, verbe des boutons, chiffres des cauris) et Nunito (texte), embarquées.
+ * L'encre par défaut est le violet de la bordure de la natte ; sur le bois, les écrans passent à la paille.
+ */
 @Immutable
 data class PalabreTypography(
     val display: TextStyle,
@@ -33,26 +36,26 @@ data class PalabreTypography(
 
 @Composable
 fun palabreTypography(): PalabreTypography {
-    val round = FontFamily(Font(Res.font.baloo_extrabold, FontWeight.ExtraBold))
+    val round = FontFamily(Font(Res.font.baloo_bhai2_extrabold, FontWeight.ExtraBold))
     val sans =
         FontFamily(
             Font(Res.font.nunito_regular, FontWeight.Normal),
             Font(Res.font.nunito_bold, FontWeight.Bold),
             Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
         )
-    val cream = PalabreColors.Cream
+    val ink = PalabreColors.Violet
     return PalabreTypography(
-        display = TextStyle(fontFamily = round, fontWeight = FontWeight.ExtraBold, fontSize = 52.sp, lineHeight = 56.sp, color = cream),
-        title = TextStyle(fontFamily = round, fontWeight = FontWeight.ExtraBold, fontSize = 30.sp, lineHeight = 36.sp, color = cream),
-        heading = TextStyle(fontFamily = round, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp, lineHeight = 26.sp, color = cream),
-        body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 23.sp, color = cream),
+        display = TextStyle(fontFamily = round, fontWeight = FontWeight.ExtraBold, fontSize = 58.sp, lineHeight = 58.sp, color = ink),
+        title = TextStyle(fontFamily = round, fontWeight = FontWeight.ExtraBold, fontSize = 30.sp, lineHeight = 36.sp, color = ink),
+        heading = TextStyle(fontFamily = round, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp, lineHeight = 26.sp, color = ink),
+        body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 23.sp, color = ink),
         bodySmall =
             TextStyle(
                 fontFamily = sans,
                 fontWeight = FontWeight.Normal,
                 fontSize = 14.sp,
                 lineHeight = 19.sp,
-                color = PalabreColors.CreamDim,
+                color = PalabreColors.VioletDoux,
             ),
         label =
             TextStyle(
@@ -60,19 +63,26 @@ fun palabreTypography(): PalabreTypography {
                 fontWeight = FontWeight.Bold,
                 fontSize = 13.sp,
                 letterSpacing = 0.06.em,
-                color = PalabreColors.Saffron,
+                color = PalabreColors.Bois,
             ),
-        button = TextStyle(fontFamily = sans, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, color = cream),
-        buttonPrimary = TextStyle(fontFamily = round, fontWeight = FontWeight.ExtraBold, fontSize = 24.sp, color = PalabreColors.Cream),
-        number = TextStyle(fontFamily = round, fontWeight = FontWeight.ExtraBold, fontSize = 34.sp, color = cream),
+        button = TextStyle(fontFamily = sans, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, color = ink),
+        buttonPrimary =
+            TextStyle(
+                fontFamily = round,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 25.sp,
+                lineHeight = 28.sp,
+                color = PalabreColors.BoisSombre,
+            ),
+        number = TextStyle(fontFamily = round, fontWeight = FontWeight.ExtraBold, fontSize = 34.sp, color = ink),
         code =
             TextStyle(
                 fontFamily = round,
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 30.sp,
-                color = PalabreColors.Ink,
+                color = PalabreColors.Violet,
             ),
-        caption = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 12.sp, color = PalabreColors.CreamFaint),
+        caption = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 12.sp, color = PalabreColors.VioletDoux),
     )
 }
 
