@@ -17,15 +17,14 @@
     </plurals>
 
     <!-- Accueil -->
-    <string name="home_play">S’asseoir</string>
-    <string name="home_resume">Reprendre place</string>
+    <string name="home_play">Semer</string>
+    <string name="home_resume">Reprendre les semis</string>
     <string name="home_new_game">Nouvelle partie</string>
     <string name="home_duo">À deux</string>
     <string name="home_online">En ligne</string>
     <string name="home_rules">Règles</string>
     <string name="home_settings">Réglages</string>
     <string name="home_opponent">Force du téléphone</string>
-    <string name="home_pick">Choisis ton plateau</string>
     <plurals name="home_streak">
         <item quantity="one">%1$d jour d’affilée</item>
         <item quantity="other">%1$d jours d’affilée</item>
@@ -62,13 +61,14 @@
     <string name="action_undo">Annuler mon dernier coup</string>
     <string name="action_hint">Demander un conseil</string>
     <string name="status_your_turn">À toi de jouer</string>
+    <string name="status_your_turn_awale">À toi de semer</string>
     <string name="status_turn_of">Au tour de %1$s</string>
     <string name="status_thinking">Le téléphone réfléchit…</string>
     <string name="status_waiting_guest">En attente de ton ami…</string>
     <string name="status_ended">Partie terminée</string>
     <string name="status_must_capture">Prise obligatoire</string>
     <string name="status_offline">Connexion perdue, nouvel essai…</string>
-    <string name="tip_awale_0">Touche une de tes cases cerclées d’orange : ses graines se sèment une à une vers la droite.</string>
+    <string name="tip_awale_0">Touche une de tes cases cerclées de safran : ses graines se sèment une à une vers la droite.</string>
     <string name="tip_awale_1">Finis dans une case adverse qui passe à 2 ou 3 graines : tu les récoltes.</string>
     <string name="tip_awale_2">Le premier à 25 graines gagne. L’ampoule te souffle un bon coup.</string>
     <string name="tip_dames_0">Touche un pion entouré, puis la case marquée d’un point pour l’y poser.</string>

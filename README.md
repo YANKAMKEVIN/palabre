@@ -25,14 +25,18 @@ Dernière version : <https://github.com/YANKAMKEVIN/palabre/releases/latest/down
 Un jeu s'ajoute en trois pièces : ses règles (`BoardGame`), la traduction de son plateau en gestes
 (`BoardAdapter`) et le dessin du plateau. Tout le reste (tours, adversaire, pause, fin, en ligne, sauvegarde) est commun.
 
-## Identité visuelle : « Natte tressée et cauris »
+## Identité visuelle : « Pagne wax et calebasses »
 
-Tous les jeux se jouent sur une même natte de paille tressée en chevrons, bordée d'une bande violette cousue,
-à l'ombre de l'arbre à palabre (le feuillage bouge doucement ; immobile si le système demande moins
-d'animations). Les jeux sont des plateaux de bois posés dessus, les scores se comptent en cauris, le bouton
-principal est une bande de natte teinte à l'orange (« S’asseoir »), les autres des plaquettes de bois.
-Couleurs : `core/.../style/NattePalette.kt` (contrastes testés) ; dessin : `composeApp/.../ui/natte/` ;
-titre en Baloo Bhai 2 (`composeResources/font`, licence OFL dans `composeApp/licences/`).
+Tout est posé sur un pagne wax imprimé : fond indigo, ronds safran cerclés de rouge, petits points crème.
+Son motif ondule doucement, colonne après colonne, comme un tissu au vent (immobile si le système demande
+moins d'animations, et pendant les parcours automatisés). Dessus, un grand panneau crème coupé aux ciseaux
+cranteurs porte les écrans. Le bouton principal est un pan de wax safran au bord gauche cranté, au verbe
+très gras calé à gauche (« Semer », ou « Reprendre les semis ») ; les autres sont des cartes à bord
+pointillé indigo ou de simples liens ; la force du téléphone se choisit dans des segments rectangulaires.
+Les plateaux sont des bandes rouges du pagne : creux de calebasse et graines crème pour l'awalé, cases
+beiges et indigo pour les dames. Couleurs : `core/.../style/WaxPalette.kt` (contrastes testés) ; dessin :
+`composeApp/.../ui/wax/` ; titres en Bricolage Grotesque ExtraBold, texte en Work Sans (`composeResources/font`,
+licences OFL dans `composeApp/licences/`).
 
 ## Commandes
 

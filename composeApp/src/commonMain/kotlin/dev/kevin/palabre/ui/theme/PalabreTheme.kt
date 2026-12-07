@@ -6,26 +6,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
-/** Thème de l'appli : la natte de paille, l'encre violette, l'orange pour l'action, le titre en Baloo Bhai 2. */
+/** Thème de l'appli : le pagne indigo, le panneau crème, le safran pour l'action, les titres en Bricolage Grotesque. */
 @Composable
 fun PalabreTheme(content: @Composable () -> Unit) {
     val scheme =
         lightColorScheme(
-            primary = PalabreColors.Violet,
-            onPrimary = PalabreColors.PailleClaire,
-            primaryContainer = PalabreColors.PailleOmbre,
-            onPrimaryContainer = PalabreColors.Violet,
-            secondary = PalabreColors.Orange,
-            onSecondary = PalabreColors.BoisSombre,
-            tertiary = PalabreColors.Bois,
-            background = PalabreColors.Paille,
-            onBackground = PalabreColors.Violet,
-            surface = PalabreColors.PailleClaire,
-            onSurface = PalabreColors.Violet,
-            surfaceVariant = PalabreColors.PailleOmbre,
-            onSurfaceVariant = PalabreColors.VioletDoux,
-            outline = PalabreColors.VioletDoux,
-            error = PalabreColors.Rouge,
+            primary = PalabreColors.Indigo,
+            onPrimary = PalabreColors.Creme,
+            primaryContainer = PalabreColors.Beige,
+            onPrimaryContainer = PalabreColors.Indigo,
+            secondary = PalabreColors.Safran,
+            onSecondary = PalabreColors.Indigo,
+            tertiary = PalabreColors.Rouge,
+            background = PalabreColors.Creme,
+            onBackground = PalabreColors.Indigo,
+            surface = PalabreColors.Creme,
+            onSurface = PalabreColors.Indigo,
+            surfaceVariant = PalabreColors.Beige,
+            onSurfaceVariant = PalabreColors.Brun,
+            outline = PalabreColors.Indigo,
+            error = PalabreColors.Alerte,
         )
     MaterialTheme(colorScheme = scheme) {
         CompositionLocalProvider(LocalPalabreTypography provides palabreTypography(), content = content)

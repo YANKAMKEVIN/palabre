@@ -7,12 +7,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -39,16 +43,20 @@ import dev.kevin.palabre.resources.room_broken_title
 import dev.kevin.palabre.ui.components.ConfirmOverlay
 import dev.kevin.palabre.ui.components.IconPlaque
 import dev.kevin.palabre.ui.components.PalabreIcons
-import dev.kevin.palabre.ui.natte.Natte
 import dev.kevin.palabre.ui.text.playerName
-import dev.kevin.palabre.ui.theme.PalabreColors
 import dev.kevin.palabre.ui.theme.Spacing
+import dev.kevin.palabre.ui.wax.Bord
+import dev.kevin.palabre.ui.wax.Crans
+import dev.kevin.palabre.ui.wax.Pagne
+import dev.kevin.palabre.ui.wax.etiquette
+import dev.kevin.palabre.ui.wax.panneauCreme
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * L'écran de partie, commun à tous les jeux : adversaire en haut, bandeau d'état, plateau au centre
- * (il ne bouge jamais), joueur et aides en bas, sous le pouce. [board] dessine le plateau du jeu.
- * Un toucher sans effet secoue le plateau au lieu de rester muet.
+ * L'écran de partie, commun à tous les jeux : l'adversaire sur une étiquette cousue sur le pagne, puis
+ * le panneau crème cranté qui porte la consigne, le plateau (il ne bouge jamais) et, sous le pouce, ta
+ * place et les aides. Couché : les places à gauche sur le pagne, le plateau à droite sur le panneau.
+ * [board] dessine le plateau du jeu. Un toucher sans effet secoue le plateau au lieu de rester muet.
  */
 @Composable
 fun <B> MatchScreenContent(
@@ -65,42 +73,84 @@ fun <B> MatchScreenContent(
             for (x in SHAKE) shake.animateTo(x, tween(SHAKE_STEP_MS))
         }
     }
-    Natte(modifier.testTag("ecran-partie")) {
+    Pagne(modifier.testTag("ecran-partie")) {
         // Le plateau n'a pas de marge : chaque case du damier garde au moins 44 dp, debout comme couché.
-        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+        BoxWithConstraints(Modifier.fillMaxSize()) {
             val boardArea =
                 Modifier.graphicsLayer { translationX = shake.value * density }
             if (maxWidth > maxHeight * LANDSCAPE_RATIO) {
-                // Couché : les deux places et le bandeau à gauche, le plateau à droite, aussi grand que possible.
-                Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                Row(Modifier.fillMaxSize()) {
                     Column(
                         Modifier
                             .fillMaxWidth(SIDE_FRACTION)
                             .widthIn(max = SIDE_MAX)
                             .fillMaxHeight()
+                            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Vertical))
                             .padding(Spacing.m),
                         verticalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterVertically),
                     ) {
                         TopSeat(state, onEvent)
-                        StatusBanner(state, notice, Modifier.weight(1f, fill = false))
-                        BottomSeat(state, onEvent)
+                        StatusBanner(
+                            state,
+                            notice,
+                            Modifier.weight(1f, fill = false).etiquette().padding(horizontal = Spacing.m, vertical = Spacing.s),
+                            compact = true,
+                        )
+                        BottomSeat(state, onEvent, onWax = true)
                     }
-                    Box(Modifier.weight(1f).fillMaxHeight().then(boardArea), contentAlignment = Alignment.Center) { board() }
+                    Box(
+                        Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .panneauCreme(Bord.GAUCHE)
+                            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.End + WindowInsetsSides.Vertical))
+                            .padding(start = Crans.profondeur)
+                            .then(boardArea),
+                        contentAlignment = Alignment.Center,
+                    ) { board() }
                 }
             } else {
-                Column(Modifier.fillMaxSize().padding(vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    TopSeat(state, onEvent, Modifier.padding(horizontal = Spacing.m))
-                    StatusBanner(state, notice, Modifier.padding(horizontal = Spacing.l))
-                    Box(Modifier.weight(1f).fillMaxWidth().then(boardArea), contentAlignment = Alignment.Center) { board() }
-                    BottomSeat(state, onEvent, Modifier.padding(horizontal = Spacing.m))
-                }
+                MatchPortrait(state, onEvent, notice, boardArea, board)
             }
         }
         Overlays(state, onEvent)
     }
 }
 
-/** La place du haut (l'adversaire) et le menu. */
+/** Debout : l'adversaire sur le pagne, puis le panneau cranté qui porte la consigne, le plateau et ta place. */
+@Composable
+private fun <B> MatchPortrait(
+    state: MatchUiState<B>,
+    onEvent: (MatchEvent) -> Unit,
+    notice: String?,
+    boardArea: Modifier,
+    board: @Composable () -> Unit,
+) {
+    Column(Modifier.fillMaxSize()) {
+        TopSeat(
+            state,
+            onEvent,
+            Modifier
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
+                .padding(start = Spacing.m, end = Spacing.m, top = Spacing.m, bottom = Spacing.xl),
+        )
+        Column(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .panneauCreme()
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))
+                .padding(top = Crans.profondeur + Spacing.m, bottom = Spacing.m),
+            verticalArrangement = Arrangement.spacedBy(Spacing.s),
+        ) {
+            StatusBanner(state, notice, Modifier.padding(horizontal = Spacing.l))
+            Box(Modifier.weight(1f).fillMaxWidth().then(boardArea), contentAlignment = Alignment.Center) { board() }
+            BottomSeat(state, onEvent, Modifier.padding(horizontal = Spacing.m), onWax = false)
+        }
+    }
+}
+
+/** La place du haut (l'adversaire), étiquette crème sur le pagne, et la pause. */
 @Composable
 private fun <B> TopSeat(
     state: MatchUiState<B>,
@@ -109,10 +159,16 @@ private fun <B> TopSeat(
 ) {
     Row(
         modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        PlayerCard(state.top, state.game, state.level, Modifier.weight(1f).testTag("joueur-haut"))
+        PlayerCard(
+            state.top,
+            state.game,
+            state.level,
+            Modifier.weight(1f, fill = false).padding(end = Spacing.s).testTag("joueur-haut"),
+            filled = false,
+        )
         IconPlaque(
             PalabreIcons.Menu,
             stringResource(Res.string.action_menu),
@@ -122,19 +178,20 @@ private fun <B> TopSeat(
     }
 }
 
-/** La place du bas (ce téléphone) et les aides, sous le pouce. */
+/** La place du bas (ce téléphone), pièce d'indigo plein, et les aides, sous le pouce. */
 @Composable
 private fun <B> BottomSeat(
     state: MatchUiState<B>,
     onEvent: (MatchEvent) -> Unit,
     modifier: Modifier = Modifier,
+    onWax: Boolean,
 ) {
     Row(
         modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
-        PlayerCard(state.bottom, state.game, state.level, Modifier.weight(1f).testTag("joueur-bas"))
+        PlayerCard(state.bottom, state.game, state.level, Modifier.weight(1f).testTag("joueur-bas"), filled = true, outlined = onWax)
         if (state.mode == MatchMode.AI) {
             IconPlaque(
                 PalabreIcons.Undo,
@@ -142,6 +199,7 @@ private fun <B> BottomSeat(
                 { onEvent(MatchEvent.UndoClicked) },
                 Modifier.testTag("annuler"),
                 enabled = state.canUndo,
+                surCreme = !onWax,
             )
         }
         if (state.mode != MatchMode.ONLINE) {
@@ -151,7 +209,7 @@ private fun <B> BottomSeat(
                 { onEvent(MatchEvent.HintClicked) },
                 Modifier.testTag("conseil"),
                 enabled = state.canHint,
-                tint = PalabreColors.Feuille,
+                surCreme = !onWax,
             )
         }
     }

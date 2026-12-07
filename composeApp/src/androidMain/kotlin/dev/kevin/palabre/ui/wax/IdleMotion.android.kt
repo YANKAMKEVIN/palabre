@@ -1,4 +1,4 @@
-package dev.kevin.palabre.ui.natte
+package dev.kevin.palabre.ui.wax
 
 import android.provider.Settings
 import androidx.compose.runtime.Composable

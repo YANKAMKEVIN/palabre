@@ -16,8 +16,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.kevin.palabre.domain.game.GameId
 import dev.kevin.palabre.domain.model.MatchMode
 import dev.kevin.palabre.presentation.match.MatchStatus
@@ -29,6 +29,7 @@ import dev.kevin.palabre.resources.status_thinking
 import dev.kevin.palabre.resources.status_turn_of
 import dev.kevin.palabre.resources.status_waiting_guest
 import dev.kevin.palabre.resources.status_your_turn
+import dev.kevin.palabre.resources.status_your_turn_awale
 import dev.kevin.palabre.resources.tip_awale_0
 import dev.kevin.palabre.resources.tip_awale_1
 import dev.kevin.palabre.resources.tip_awale_2
@@ -42,14 +43,16 @@ import dev.kevin.palabre.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Le bandeau d'état, au-dessus du plateau : à qui le tour, et pendant la première partie le conseil
- * du moment (c'est la partie elle-même qui sert de tutoriel). Hauteur réservée : le plateau ne bouge jamais.
+ * La consigne, au-dessus du plateau, écrite à même le panneau crème : à qui le tour, en grand et calé à
+ * gauche, et pendant la première partie le conseil du moment (c'est la partie elle-même qui sert de
+ * tutoriel). Hauteur réservée : le plateau ne bouge jamais. [compact] : téléphone couché, titre plus court.
  */
 @Composable
 fun <B> StatusBanner(
     state: MatchUiState<B>,
     notice: String?,
     modifier: Modifier = Modifier,
+    compact: Boolean = false,
 ) {
     val headline = headline(state)
     val detail =
@@ -63,20 +66,23 @@ fun <B> StatusBanner(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = BANNER_HEIGHT)
+                .heightIn(min = if (compact) 0.dp else BANNER_HEIGHT)
                 .semantics { liveRegion = LiveRegionMode.Polite }
                 .testTag("bandeau"),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.xxs, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs, Alignment.Top),
     ) {
         AnimatedContent(headline, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "etat") { text ->
-            Text(text, style = PalabreTheme.type.heading, textAlign = TextAlign.Center)
+            Text(text, style = if (compact) PalabreTheme.type.heading else PalabreTheme.type.title)
         }
         if (detail != null) {
             Text(
                 detail,
-                style = PalabreTheme.type.bodySmall.copy(color = if (warning) PalabreColors.Rouge else PalabreColors.Violet),
-                textAlign = TextAlign.Center,
+                style =
+                    PalabreTheme.type.bodySmall.copy(
+                        color = if (warning) PalabreColors.Alerte else PalabreColors.Brun,
+                        fontSize = DETAIL,
+                        lineHeight = DETAIL_LINE,
+                    ),
                 modifier = Modifier.testTag("conseil-texte"),
             )
         }
@@ -91,11 +97,14 @@ private fun <B> headline(state: MatchUiState<B>): String =
         MatchStatus.THINKING -> stringResource(Res.string.status_thinking)
         MatchStatus.THEIR_TURN -> stringResource(Res.string.status_turn_of, playerName(state.top, state.level))
         MatchStatus.YOUR_TURN ->
-            if (state.mode == MatchMode.DUO) {
-                val active = if (state.top.isActive) state.top else state.bottom
-                stringResource(Res.string.status_turn_of, playerName(active, state.level))
-            } else {
-                stringResource(Res.string.status_your_turn)
+            when {
+                state.mode == MatchMode.DUO -> {
+                    val active = if (state.top.isActive) state.top else state.bottom
+                    stringResource(Res.string.status_turn_of, playerName(active, state.level))
+                }
+                // À l'awalé, son tour, c'est le moment de semer.
+                state.game == GameId.AWALE -> stringResource(Res.string.status_your_turn_awale)
+                else -> stringResource(Res.string.status_your_turn)
             }
     }
 
@@ -122,3 +131,5 @@ private fun tipText(
     )
 
 private val BANNER_HEIGHT = 84.dp
+private val DETAIL = 15.sp
+private val DETAIL_LINE = 21.sp

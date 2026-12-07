@@ -31,15 +31,15 @@ import dev.kevin.palabre.resources.pause_rules
 import dev.kevin.palabre.resources.pause_title
 import dev.kevin.palabre.ui.components.AppButton
 import dev.kevin.palabre.ui.components.ButtonStyle
-import dev.kevin.palabre.ui.natte.PlateauDeBois
 import dev.kevin.palabre.ui.theme.Dimens
 import dev.kevin.palabre.ui.theme.PalabreColors
 import dev.kevin.palabre.ui.theme.PalabreTheme
 import dev.kevin.palabre.ui.theme.Spacing
+import dev.kevin.palabre.ui.wax.CouponDePagne
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * La pause, sur un plateau de bois : continuer (bouton principal), recommencer, relire les règles, quitter.
+ * La pause, sur un coupon de pagne : continuer (le pan safran), recommencer, relire les règles, quitter.
  * Toucher à côté reprend la partie.
  */
 @Composable
@@ -62,7 +62,7 @@ fun PauseOverlay(
     ) {
         // Téléphone couché : recommencer et les règles côte à côte, pour que le plateau tienne en hauteur.
         val compact = maxHeight < COMPACT_HEIGHT
-        PlateauDeBois(
+        CouponDePagne(
             Modifier
                 .safeDrawingPadding()
                 .padding(if (compact) Spacing.s else Spacing.xl)

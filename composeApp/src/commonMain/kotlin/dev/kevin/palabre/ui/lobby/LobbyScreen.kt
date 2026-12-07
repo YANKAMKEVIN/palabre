@@ -8,7 +8,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.kevin.palabre.domain.game.GameId
 import dev.kevin.palabre.domain.online.OnlineError
@@ -72,8 +71,7 @@ fun LobbyScreenContent(
         (state.error ?: unavailable)?.let {
             Text(
                 onlineErrorText(it),
-                style = PalabreTheme.type.body.copy(color = PalabreColors.Rouge),
-                textAlign = TextAlign.Center,
+                style = PalabreTheme.type.body.copy(color = PalabreColors.Alerte),
                 modifier = Modifier.testTag("erreur"),
             )
         }
@@ -89,12 +87,12 @@ fun LobbyScreenContent(
         AppButton(
             stringResource(Res.string.lobby_create),
             { onEvent(LobbyEvent.CreateClicked) },
-            Modifier.testTag("ouvrir"),
+            Modifier.fillMaxWidth().testTag("ouvrir"),
             ButtonStyle.PRIMARY,
             enabled = state.canCreate,
         )
-        Text(stringResource(Res.string.lobby_create_help), style = PalabreTheme.type.bodySmall, textAlign = TextAlign.Center)
-        Text(stringResource(Res.string.lobby_or), style = PalabreTheme.type.label)
+        Text(stringResource(Res.string.lobby_create_help), style = PalabreTheme.type.bodySmall)
+        Text(stringResource(Res.string.lobby_or).uppercase(), style = PalabreTheme.type.label)
         Panel(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             AppTextField(
                 value = state.codeInput,
@@ -115,7 +113,7 @@ fun LobbyScreenContent(
         if (!choosing) {
             Text(stringResource(Res.string.lobby_working), style = PalabreTheme.type.body, modifier = Modifier.testTag("connexion"))
         }
-        Text(stringResource(Res.string.lobby_fair), style = PalabreTheme.type.caption, textAlign = TextAlign.Center)
+        Text(stringResource(Res.string.lobby_fair), style = PalabreTheme.type.caption)
     }
 }
 

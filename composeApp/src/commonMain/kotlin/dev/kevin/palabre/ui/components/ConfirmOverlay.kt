@@ -17,15 +17,16 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.kevin.palabre.ui.natte.PlateauDeBois
+import androidx.compose.ui.unit.sp
 import dev.kevin.palabre.ui.theme.Dimens
 import dev.kevin.palabre.ui.theme.PalabreColors
 import dev.kevin.palabre.ui.theme.PalabreTheme
 import dev.kevin.palabre.ui.theme.Spacing
+import dev.kevin.palabre.ui.wax.CouponDePagne
 
 /**
- * Demande de confirmation par-dessus l'écran, sur un plateau de bois : une question, ce que l'on perd, et deux boutons.
- * Le choix sans risque est le bouton plein ; sans [confirmLabel], c'est un simple message à refermer.
+ * Demande de confirmation par-dessus l'écran, sur un coupon de pagne : une question, ce que l'on perd, et deux boutons.
+ * Le choix sans risque est la carte pointillée, le risqué un simple lien ; sans [confirmLabel], c'est un simple message à refermer.
  */
 @Composable
 fun ConfirmOverlay(
@@ -47,8 +48,13 @@ fun ConfirmOverlay(
             .testTag(tag),
         contentAlignment = Alignment.Center,
     ) {
-        PlateauDeBois(Modifier.safeDrawingPadding().padding(Spacing.xl).widthIn(max = Dimens.menuMaxWidth)) {
-            Text(title, style = PalabreTheme.type.heading, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
+        CouponDePagne(Modifier.safeDrawingPadding().padding(Spacing.xl).widthIn(max = Dimens.menuMaxWidth)) {
+            Text(
+                title,
+                style = PalabreTheme.type.title.copy(fontSize = TITLE, lineHeight = TITLE_LINE),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.semantics { heading() },
+            )
             Text(message, style = PalabreTheme.type.bodySmall, textAlign = TextAlign.Center)
             AppButton(dismissLabel, onDismiss, Modifier.fillMaxWidth().testTag("$tag-non"), ButtonStyle.NORMAL)
             if (confirmLabel != null) {
@@ -57,3 +63,6 @@ fun ConfirmOverlay(
         }
     }
 }
+
+private val TITLE = 26.sp
+private val TITLE_LINE = 29.sp
