@@ -17,24 +17,17 @@ object Spacing {
 /** Tailles des éléments récurrents. Toute cible tactile fait au moins [touch]. */
 object Dimens {
     val touch = 48.dp
-    val buttonHeight = 52.dp
+    val buttonHeight = 48.dp
     val primaryHeight = 64.dp
     val primaryMinWidth = 248.dp
     val iconButton = 48.dp
     val icon = 22.dp
-    val avatar = 40.dp
-    val emblem = 96.dp
-    val border = 1.dp
-    val ring = 3.dp
+    val avatar = 30.dp
+    val emblem = 60.dp
     val contentMaxWidth = 560.dp
+    val homeMaxWidth = 980.dp
     val menuMaxWidth = 360.dp
     val boardMaxWidth = 520.dp
-    val cardRadius = 20.dp
-    val dialogRadius = 28.dp
-    val boardRadius = 24.dp
-    val chipRadius = 14.dp
-    val gameCardHeight = 132.dp
+    val gameCardHeight = 88.dp
     val codeLetter = 44.dp
-    val cauriScore = 30.dp
-    val cauriHud = 20.dp
 }

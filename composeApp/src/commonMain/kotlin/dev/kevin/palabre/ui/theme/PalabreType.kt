@@ -9,15 +9,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import dev.kevin.palabre.resources.Res
-import dev.kevin.palabre.resources.baloo_bhai2_extrabold
-import dev.kevin.palabre.resources.nunito_bold
-import dev.kevin.palabre.resources.nunito_extrabold
-import dev.kevin.palabre.resources.nunito_regular
+import dev.kevin.palabre.resources.bricolage_grotesque_36_extrabold
+import dev.kevin.palabre.resources.bricolage_grotesque_96_extrabold
+import dev.kevin.palabre.resources.work_sans_bold
+import dev.kevin.palabre.resources.work_sans_regular
+import dev.kevin.palabre.resources.work_sans_semibold
 import org.jetbrains.compose.resources.Font
 
 /**
- * Typographie : Baloo Bhai 2 (titres, verbe des boutons, chiffres des cauris) et Nunito (texte), embarquées.
- * L'encre par défaut est le violet de la bordure de la natte ; sur le bois, les écrans passent à la paille.
+ * Typographie : Bricolage Grotesque ExtraBold (titres, verbe du pan de pagne, chiffres), en deux tailles
+ * optiques (96 pt pour l'affiche, 36 pt pour les titres courts), et Work Sans (texte), embarquées.
+ * L'encre par défaut est l'indigo du pagne ; sur l'indigo ou le rouge, les écrans passent à la crème.
  */
 @Immutable
 data class PalabreTypography(
@@ -36,54 +38,47 @@ data class PalabreTypography(
 
 @Composable
 fun palabreTypography(): PalabreTypography {
-    val round = FontFamily(Font(Res.font.baloo_bhai2_extrabold, FontWeight.ExtraBold))
+    val affiche = FontFamily(Font(Res.font.bricolage_grotesque_96_extrabold, FontWeight.ExtraBold))
+    val titre = FontFamily(Font(Res.font.bricolage_grotesque_36_extrabold, FontWeight.ExtraBold))
     val sans =
         FontFamily(
-            Font(Res.font.nunito_regular, FontWeight.Normal),
-            Font(Res.font.nunito_bold, FontWeight.Bold),
-            Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
+            Font(Res.font.work_sans_regular, FontWeight.Normal),
+            Font(Res.font.work_sans_semibold, FontWeight.SemiBold),
+            Font(Res.font.work_sans_bold, FontWeight.Bold),
         )
-    val ink = PalabreColors.Violet
+    val ink = PalabreColors.Indigo
+    val bold = FontWeight.ExtraBold
     return PalabreTypography(
-        display = TextStyle(fontFamily = round, fontWeight = FontWeight.ExtraBold, fontSize = 58.sp, lineHeight = 58.sp, color = ink),
-        title = TextStyle(fontFamily = round, fontWeight = FontWeight.ExtraBold, fontSize = 30.sp, lineHeight = 36.sp, color = ink),
-        heading = TextStyle(fontFamily = round, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp, lineHeight = 26.sp, color = ink),
+        display =
+            TextStyle(fontFamily = affiche, fontWeight = bold, fontSize = 64.sp, lineHeight = 60.sp, letterSpacing = TIGHT, color = ink),
+        title = TextStyle(fontFamily = affiche, fontWeight = bold, fontSize = 34.sp, lineHeight = 36.sp, letterSpacing = SNUG, color = ink),
+        heading = TextStyle(fontFamily = titre, fontWeight = bold, fontSize = 21.sp, lineHeight = 25.sp, color = ink),
         body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 23.sp, color = ink),
         bodySmall =
             TextStyle(
                 fontFamily = sans,
                 fontWeight = FontWeight.Normal,
                 fontSize = 14.sp,
-                lineHeight = 19.sp,
-                color = PalabreColors.VioletDoux,
+                lineHeight = 20.sp,
+                color = PalabreColors.Brun,
             ),
         label =
             TextStyle(
                 fontFamily = sans,
-                fontWeight = FontWeight.Bold,
-                fontSize = 13.sp,
-                letterSpacing = 0.06.em,
-                color = PalabreColors.Bois,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 12.sp,
+                letterSpacing = 0.1.em,
+                color = PalabreColors.Brun,
             ),
-        button = TextStyle(fontFamily = sans, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, color = ink),
-        buttonPrimary =
-            TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = 25.sp,
-                lineHeight = 28.sp,
-                color = PalabreColors.BoisSombre,
-            ),
-        number = TextStyle(fontFamily = round, fontWeight = FontWeight.ExtraBold, fontSize = 34.sp, color = ink),
-        code =
-            TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = 30.sp,
-                color = PalabreColors.Violet,
-            ),
-        caption = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 12.sp, color = PalabreColors.VioletDoux),
+        button = TextStyle(fontFamily = sans, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = ink),
+        buttonPrimary = TextStyle(fontFamily = titre, fontWeight = bold, fontSize = 28.sp, lineHeight = 30.sp, color = ink),
+        number = TextStyle(fontFamily = affiche, fontWeight = bold, fontSize = 40.sp, color = ink),
+        code = TextStyle(fontFamily = titre, fontWeight = bold, fontSize = 30.sp, color = PalabreColors.Creme),
+        caption = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 12.sp, color = PalabreColors.Brun),
     )
 }
+
+private val TIGHT = (-0.03).em
+private val SNUG = (-0.015).em
 
 val LocalPalabreTypography = staticCompositionLocalOf<PalabreTypography> { error("PalabreTheme absent") }

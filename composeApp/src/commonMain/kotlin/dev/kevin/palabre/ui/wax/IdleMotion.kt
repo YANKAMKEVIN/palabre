@@ -1,4 +1,4 @@
-package dev.kevin.palabre.ui.natte
+package dev.kevin.palabre.ui.wax
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode

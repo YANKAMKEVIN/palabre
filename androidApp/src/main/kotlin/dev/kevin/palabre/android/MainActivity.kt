@@ -19,13 +19,13 @@ import dev.kevin.palabre.presentation.AppConfig
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
 
-/** Coquille Android : écran de démarrage du système, bord à bord (icônes sombres sur la natte), puis le jeu partagé. */
+/** Coquille Android : écran de démarrage du système, bord à bord sur le pagne, puis le jeu partagé. */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
-        // La natte de paille est claire : icônes sombres dans les barres du système, même en thème sombre.
+        // En haut, le pagne indigo : icônes claires ; en bas, le panneau crème : icônes sombres, même en thème sombre.
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)

@@ -52,15 +52,14 @@ import dev.kevin.palabre.resources.result_streak
 import dev.kevin.palabre.resources.result_win_titles
 import dev.kevin.palabre.ui.components.AppButton
 import dev.kevin.palabre.ui.components.ButtonStyle
-import dev.kevin.palabre.ui.natte.CauriIcone
-import dev.kevin.palabre.ui.natte.PlateauDeBois
-import dev.kevin.palabre.ui.natte.PluieDeCauris
 import dev.kevin.palabre.ui.text.levelName
 import dev.kevin.palabre.ui.text.reasonText
 import dev.kevin.palabre.ui.theme.Dimens
 import dev.kevin.palabre.ui.theme.PalabreColors
 import dev.kevin.palabre.ui.theme.PalabreTheme
 import dev.kevin.palabre.ui.theme.Spacing
+import dev.kevin.palabre.ui.wax.CouponDePagne
+import dev.kevin.palabre.ui.wax.PluieDeGraines
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
@@ -103,8 +102,8 @@ fun ResultOverlay(
             .testTag("resultat"),
         contentAlignment = Alignment.Center,
     ) {
-        if (result.verdict == MatchVerdict.WIN) PluieDeCauris(Modifier.fillMaxSize())
-        PlateauDeBois(
+        if (result.verdict == MatchVerdict.WIN) PluieDeGraines(Modifier.fillMaxSize())
+        CouponDePagne(
             Modifier
                 .safeDrawingPadding()
                 .padding(Spacing.l)
@@ -119,7 +118,7 @@ fun ResultOverlay(
                 title(result, context),
                 style =
                     PalabreTheme.type.title.copy(
-                        color = if (result.verdict == MatchVerdict.WIN) PalabreColors.Bois else PalabreColors.Violet,
+                        color = if (result.verdict == MatchVerdict.WIN) PalabreColors.RougeTeint else PalabreColors.Indigo,
                     ),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.semantics { heading() }.testTag("verdict"),
@@ -151,7 +150,7 @@ private fun title(
     return titles.getOrNull(result.title.mod(maxOf(1, titles.size))).orEmpty()
 }
 
-/** Les deux scores, comptés en cauris : ils défilent de 0 à leur valeur. */
+/** Les deux scores, en grands chiffres : ils défilent de 0 à leur valeur. */
 @Composable
 private fun Scores(
     result: ResultUi,
@@ -161,13 +160,10 @@ private fun Scores(
     LaunchedEffect(Unit) { target = true }
     Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xl), verticalAlignment = Alignment.CenterVertically) {
         listOf(context.bottomName to result.bottomScore, context.topName to result.topScore).forEachIndexed { i, (name, score) ->
-            if (i > 0) Text("·", style = PalabreTheme.type.number.copy(color = PalabreColors.VioletDoux))
+            if (i > 0) Text("·", style = PalabreTheme.type.number.copy(color = PalabreColors.Brun))
             val shown by animateIntAsState(if (target) score else 0, tween(COUNT_MS))
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    CauriIcone(size = Dimens.cauriScore, degrees = if (i == 0) -28f else 24f)
-                    Text(shown.toString(), style = PalabreTheme.type.number, modifier = Modifier.testTag("score-$i"))
-                }
+                Text(shown.toString(), style = PalabreTheme.type.number, modifier = Modifier.testTag("score-$i"))
                 Text(name, style = PalabreTheme.type.bodySmall, textAlign = TextAlign.Center)
             }
         }
@@ -195,7 +191,7 @@ private fun Facts(
         if (result.streakAdvanced && result.streakDays > 0) {
             Text(
                 pluralStringResource(Res.plurals.result_streak, result.streakDays, result.streakDays),
-                style = PalabreTheme.type.label,
+                style = PalabreTheme.type.label.copy(color = PalabreColors.Indigo),
                 modifier = Modifier.testTag("serie-avancee"),
             )
         }

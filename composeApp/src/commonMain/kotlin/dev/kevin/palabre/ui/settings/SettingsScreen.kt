@@ -17,7 +17,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.kevin.palabre.presentation.settings.SettingsEvent
 import dev.kevin.palabre.presentation.settings.SettingsUiState
@@ -98,7 +97,7 @@ fun SettingsScreenContent(
             Modifier.padding(top = Spacing.l).testTag("effacer"),
             ButtonStyle.GHOST,
         )
-        Text(stringResource(Res.string.settings_fair), style = PalabreTheme.type.bodySmall, textAlign = TextAlign.Center)
+        Text(stringResource(Res.string.settings_fair), style = PalabreTheme.type.bodySmall)
         Text(
             stringResource(Res.string.settings_version, state.version),
             style = PalabreTheme.type.caption,

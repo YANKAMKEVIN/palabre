@@ -1,8 +1,8 @@
 package dev.kevin.palabre.ui.game
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,30 +17,33 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.kevin.palabre.domain.game.GameId
 import dev.kevin.palabre.presentation.match.PlayerUi
 import dev.kevin.palabre.resources.Res
 import dev.kevin.palabre.resources.player_turn_mark
-import dev.kevin.palabre.ui.natte.CauriIcone
-import dev.kevin.palabre.ui.natte.carreDeNatte
 import dev.kevin.palabre.ui.text.playerName
 import dev.kevin.palabre.ui.text.scoreText
 import dev.kevin.palabre.ui.theme.Dimens
 import dev.kevin.palabre.ui.theme.PalabreColors
 import dev.kevin.palabre.ui.theme.PalabreTheme
 import dev.kevin.palabre.ui.theme.Spacing
+import dev.kevin.palabre.ui.wax.etiquette
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * La place d'un joueur sur la natte : sa pièce (nacre pour le siège 0, violette et pointée pour le
- * siège 1), son nom et son score compté en cauris. Celui qui a la main a sa place bordée d'une bande
- * teinte à l'orange, cousue d'orange, et la mention « joue ».
+ * La place d'un joueur : une étiquette de tissu à angles francs, crème pour l'adversaire (cousue sur le
+ * pagne), indigo plein pour ce téléphone ([filled]). On y lit sa pièce (crème pour le siège 0, rouge
+ * cerclée de crème pour le siège 1), son nom et son score. Celui qui a la main a son étiquette entamée
+ * d'un pan safran sur le bord gauche, et la mention « joue ». [outlined] la borde de crème, quand
+ * l'étiquette indigo est posée sur le pagne (téléphone couché).
  */
 @Composable
 fun PlayerCard(
@@ -48,19 +51,22 @@ fun PlayerCard(
     game: GameId,
     level: Int,
     modifier: Modifier = Modifier,
+    filled: Boolean = false,
+    outlined: Boolean = false,
 ) {
     val name = playerName(player, level)
     val score = scoreText(game, player.score)
     val turn = stringResource(Res.string.player_turn_mark)
-    val thread by animateColorAsState(if (player.isActive) PalabreColors.OrangeBrule else PalabreColors.Violet)
     val band by animateFloatAsState(if (player.isActive) 1f else 0f)
+    val ink = if (filled) PalabreColors.Creme else PalabreColors.Indigo
     Row(
         modifier =
             modifier
                 .heightIn(min = Dimens.iconButton)
-                .carreDeNatte(thread = thread)
+                .etiquette(if (filled) PalabreColors.Indigo else PalabreColors.Creme)
+                .then(if (outlined) Modifier.border(OUTLINE, PalabreColors.Creme, RectangleShape) else Modifier)
                 .drawBehind {
-                    if (band > 0f) drawRect(PalabreColors.Orange, size = Size(BAND.toPx() * band, size.height))
+                    if (band > 0f) drawRect(PalabreColors.Safran, size = Size(BAND.toPx() * band, size.height))
                 }.padding(start = Spacing.m + BAND, end = Spacing.m, top = Spacing.s, bottom = Spacing.s)
                 .semantics(
                     mergeDescendants = true,
@@ -73,33 +79,38 @@ fun PlayerCard(
             val c = Offset(size.width / 2, size.height / 2)
             if (player.seat == 0) {
                 drawCircle(PalabreColors.PionClairOmbre, r, c)
-                drawCircle(PalabreColors.PionClair, r * 0.9f, Offset(c.x, c.y - r * 0.06f))
-                drawCircle(PalabreColors.PionClairOmbre, r * 0.55f, c, style = Stroke(r * 0.1f))
-                drawCircle(PalabreColors.VioletDoux, r * 0.96f, c, style = Stroke(r * 0.08f))
+                drawCircle(PalabreColors.PionClair, r * 0.86f, Offset(c.x, c.y - r * 0.08f))
+                drawCircle(PalabreColors.PionClairOmbre, r * 0.5f, Offset(c.x, c.y - r * 0.08f), style = Stroke(r * 0.12f))
+                if (!filled) drawCircle(PalabreColors.Indigo, r, c, style = Stroke(r * 0.1f))
             } else {
-                drawCircle(PalabreColors.PionSombreOmbre, r, c)
-                drawCircle(PalabreColors.PionSombre, r * 0.9f, Offset(c.x, c.y - r * 0.06f))
-                drawCircle(PalabreColors.Orange, r * 0.55f, c, style = Stroke(r * 0.1f))
-                drawCircle(PalabreColors.Orange, r * 0.16f, c)
+                drawCircle(PalabreColors.Creme, r, c)
+                drawCircle(PalabreColors.PionSombre, r * 0.84f, c)
+                drawCircle(PalabreColors.Creme, r * 0.5f, c, style = Stroke(r * 0.12f))
+                drawCircle(PalabreColors.Creme, r * 0.14f, c)
             }
         }
-        Column(Modifier.weight(1f)) {
-            Text(name, style = PalabreTheme.type.button, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                CauriIcone(size = Dimens.cauriHud)
-                Text(
-                    if (player.isActive) "$score · $turn" else score,
-                    style =
-                        PalabreTheme.type.bodySmall.copy(
-                            color = if (player.isActive) PalabreColors.Violet else PalabreColors.VioletDoux,
-                            fontWeight = if (player.isActive) FontWeight.Bold else FontWeight.Normal,
-                        ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+        Column {
+            Text(
+                name,
+                style = PalabreTheme.type.heading.copy(color = ink, fontSize = NAME, lineHeight = NAME_LINE),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                if (player.isActive) "$score · $turn" else score,
+                style =
+                    PalabreTheme.type.bodySmall.copy(
+                        color = if (filled) PalabreColors.Creme else PalabreColors.Brun,
+                        fontWeight = if (player.isActive) FontWeight.SemiBold else FontWeight.Normal,
+                    ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
 
-private val BAND = 6.dp
+private val BAND = 7.dp
+private val OUTLINE = 2.dp
+private val NAME = 18.sp
+private val NAME_LINE = 22.sp
