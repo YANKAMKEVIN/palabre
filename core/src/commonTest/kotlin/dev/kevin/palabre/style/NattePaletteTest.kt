@@ -22,6 +22,7 @@ class NattePaletteTest {
             assertContrast("violet sur ${bg.toString(16)}", NattePalette.VIOLET, bg, BODY)
             assertContrast("violet doux sur ${bg.toString(16)}", NattePalette.VIOLET_DOUX, bg)
             assertContrast("rouge sur ${bg.toString(16)}", NattePalette.ROUGE, bg)
+            assertContrast("étiquette de bois sur ${bg.toString(16)}", NattePalette.BOIS, bg)
         }
     }
 
@@ -45,6 +46,7 @@ class NattePaletteTest {
         assertContrast("case jouable", NattePalette.ORANGE, NattePalette.CREUX, GRAPHIC)
         assertContrast("case conseillée", NattePalette.FEUILLE, NattePalette.CREUX, GRAPHIC)
         assertContrast("cauri sur le bois", NattePalette.CAURI, NattePalette.BOIS, GRAPHIC)
+        assertContrast("case jouable du damier", NattePalette.ORANGE, NattePalette.BOIS_SOMBRE, GRAPHIC)
     }
 
     @Test

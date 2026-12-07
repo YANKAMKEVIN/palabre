@@ -221,6 +221,12 @@ class ScreenCapturesTest {
                 tap("menu")
                 waitTag("pause")
                 capture("$name-pause")
+                tap("quitter")
+                waitTag("ecran-accueil")
+                tap("jeu-dames")
+                tap("duo")
+                waitTag("plateau")
+                capture("$name-dames")
             }
         }
     }
